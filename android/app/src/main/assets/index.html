@@ -1,0 +1,2004 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flange Bolt &amp; Wrench Size Guide</title>
+  <meta name="theme-color" content="#0f172a">
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-gradient: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(59, 130, 246, 0.18), transparent);
+      --surface: #111827;
+      --surface-2: #1a2335;
+      --surface-hover: #222e45;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.26);
+      --text: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --accent-glow: rgba(59, 130, 246, 0.35);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.15);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --ring-body: #1e293b;
+      --ring-inner: #0b1120;
+      --ring-stroke: #334155;
+      --bolt-idle: #475569;
+      --bolt-idle-stroke: #64748b;
+      --shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.55);
+      --radius: 20px;
+      --radius-sm: 12px;
+    }
+
+    [data-theme="light"] {
+      --bg: #f1f5f9;
+      --bg-gradient: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(59, 130, 246, 0.12), transparent);
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --surface-hover: #eff6ff;
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.18);
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --accent-glow: rgba(37, 99, 235, 0.25);
+      --emerald: #059669;
+      --emerald-soft: rgba(5, 150, 105, 0.12);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.14);
+      --ring-body: #334155;
+      --ring-inner: #f8fafc;
+      --ring-stroke: #1e293b;
+      --bolt-idle: #cbd5e1;
+      --bolt-idle-stroke: #64748b;
+      --shadow: 0 20px 45px -16px rgba(15, 23, 42, 0.14);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      background-image: var(--bg-gradient);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.45;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      box-shadow: 0 8px 20px -6px var(--accent-glow);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: var(--surface-2);
+    }
+
+    /* Main Grid */
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 880px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Controls */
+    .controls-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+      margin-bottom: 7px;
+    }
+
+    .select-wrap {
+      position: relative;
+    }
+
+    .select-wrap select {
+      width: 100%;
+      appearance: none;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 13px 40px 13px 16px;
+      cursor: pointer;
+      outline: none;
+      transition: all 0.18s ease;
+    }
+
+    .select-wrap select:hover:not(:disabled) {
+      border-color: var(--accent);
+    }
+
+    .select-wrap select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .select-wrap select:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .select-chevron {
+      position: absolute;
+      right: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      color: var(--text-muted);
+    }
+
+    /* Class Pills */
+    .class-pills {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 480px) {
+      .class-pills {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .pill {
+      padding: 10px 8px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .pill:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--text);
+      background: var(--surface-hover);
+    }
+
+    .pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 4px 14px -2px var(--accent-glow);
+    }
+
+    .pill:disabled {
+      opacity: 0.3;
+      border-style: dashed;
+      cursor: not-allowed;
+      background: transparent;
+      color: var(--text-muted);
+    }
+
+    /* Active Title Banner */
+    .result-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      margin-bottom: 18px;
+    }
+
+    .result-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    /* Specs Grid */
+    .specs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 440px) {
+      .specs-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .spec-tile {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .spec-tile:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .spec-tile.wide {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 18px;
+    }
+
+    .spec-label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .spec-label svg {
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .spec-value {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .spec-value.torque {
+      color: var(--emerald);
+    }
+
+    .spec-value.na {
+      color: var(--text-muted);
+    }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--text-secondary);
+      background: var(--surface-2);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+    }
+
+    /* Torque Pattern Panel */
+    .pattern-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .pattern-header h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .pattern-meta {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .svg-stage {
+      position: relative;
+      display: grid;
+      place-items: center;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 14px;
+      min-height: 360px;
+    }
+
+    .svg-stage svg {
+      width: 100%;
+      max-width: 390px;
+      height: auto;
+      display: block;
+    }
+
+    .bolt-node {
+      cursor: pointer;
+    }
+
+    .bolt-node polygon {
+      transition: fill 0.18s ease, stroke 0.18s ease, transform 0.18s ease;
+    }
+
+    .bolt-label {
+      font-weight: 700;
+      user-select: none;
+      pointer-events: none;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Playback controls */
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #1d4ed8;
+      border-color: #1d4ed8;
+    }
+
+    .step-indicator {
+      min-width: 90px;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Sequence Strip */
+    .seq-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .seq-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .seq-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .seq-chip {
+      min-width: 28px;
+      height: 26px;
+      padding: 0 7px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .seq-chip:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .seq-chip.done {
+      background: var(--emerald-soft);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: var(--emerald);
+    }
+
+    .seq-chip.active {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #0f172a;
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35);
+    }
+
+    .footer {
+      margin-top: 26px;
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    @keyframes pulseRing {
+      0% { opacity: 0.85; transform: scale(1); }
+      100% { opacity: 0; transform: scale(1.6); }
+    }
+
+    .pulse-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulseRing 1.3s ease-out infinite;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Flange Bolt &amp; Wrench Size Guide</h1>
+          <p>RF Flange specifications &amp; interactive torque pattern</p>
+        </div>
+      </div>
+
+      <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">
+        <svg id="theme-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+        <span id="theme-label">Light</span>
+      </button>
+    </header>
+
+    <main class="layout">
+      <!-- Left: Selector & Specs -->
+      <section class="card" aria-label="Flange selector and specifications">
+        <div class="controls-stack">
+          <div class="field">
+            <label for="size-select">Flange Size (NPS)</label>
+            <div class="select-wrap">
+              <select id="size-select"></select>
+              <svg class="select-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Pressure Class</label>
+            <div class="class-pills" id="class-pills" role="group" aria-label="Pressure Class"></div>
+          </div>
+        </div>
+
+        <div id="specs-container"></div>
+      </section>
+
+      <!-- Right: Torque Pattern Visualizer -->
+      <section class="card" aria-label="Torque pattern diagram">
+        <div class="pattern-header">
+          <div>
+            <h2>Torque Pattern</h2>
+            <p class="pattern-meta" id="pattern-meta">Select a flange to view pattern</p>
+          </div>
+          <span class="badge" id="bolt-count-badge">— Bolt</span>
+        </div>
+
+        <div class="svg-stage" id="svg-stage"></div>
+
+        <div class="controls-bar">
+          <button class="btn" id="btn-prev" type="button" title="Previous bolt">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            Prev
+          </button>
+          <button class="btn btn-primary" id="btn-play" type="button">
+            <svg id="play-icon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            <span id="play-label">Play</span>
+          </button>
+          <button class="btn" id="btn-next" type="button" title="Next bolt">
+            Next
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+          <button class="btn" id="btn-reset" type="button" title="Reset sequence">Reset</button>
+          <span class="step-indicator" id="step-indicator">Step 0 / 0</span>
+        </div>
+
+        <div class="seq-box">
+          <div class="seq-title">
+            <span>Tightening Order (Click to Jump)</span>
+          </div>
+          <div class="seq-chips" id="seq-chips"></div>
+          <div style="margin-top:10px;padding-top:9px;border-top:1px solid var(--border);font-size:0.75rem;color:var(--text-secondary);word-break:break-word;">
+            <strong style="color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;margin-right:6px;">Clockwise Order:</strong>
+            <span id="seq-raw-label" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;"></span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      Tool Created by Jawad Al-Saeed
+    </footer>
+  </div>
+
+  <script>
+    const flangeData = {
+  "1/2\"": {
+    "150": {
+      "wrench": "7/8\"",
+      "studs": 4,
+      "diameter": "1/2\"",
+      "length": "2-1/4\"",
+      "torque": "45Ft/Lbs"
+    },
+    "300": {
+      "wrench": "7/8\"",
+      "studs": 4,
+      "diameter": "1/2\"",
+      "length": "2-1/2\"",
+      "torque": "45Ft/Lbs"
+    },
+    "600": {
+      "wrench": "7/8\"",
+      "studs": 4,
+      "diameter": "1/2\"",
+      "length": "3\"",
+      "torque": "45Ft/Lbs"
+    },
+    "900": {
+      "wrench": "1-1/4\"",
+      "studs": 4,
+      "diameter": "3/4\"",
+      "length": "4-1/4\"",
+      "torque": "150Ft/Lbs"
+    },
+    "1500": {
+      "wrench": "1-1/4\"",
+      "studs": 4,
+      "diameter": "3/4\"",
+      "length": "4-1/4\"",
+      "torque": "150Ft/Lbs"
+    },
+    "2500": {
+      "wrench": "1-1/4\"",
+      "studs": 4,
+      "diameter": "3/4\"",
+      "length": "4-3/4\"",
+      "torque": "150Ft/Lbs"
+    }
+  },
+  "3/4\"": {
+    "150": {
+      "wrench": "7/8\"",
+      "studs": 4,
+      "diameter": "1/2\"",
+      "length": "2-1/2\"",
+      "torque": "45Ft/Lbs"
+    },
+    "300": {
+      "wrench": "1-1/16\"",
+      "studs": 4,
+      "diameter": "5/8\"",
+      "length": "3\"",
+      "torque": "90Ft/Lbs"
+    },
+    "600": {
+      "wrench": "1-1/16\"",
+      "studs": 4,
+      "diameter": "5/8\"",
+      "length": "3-1/2\"",
+      "torque": "90Ft/Lbs"
+    },
+    "900": {
+      "wrench": "1-1/4\"",
+      "studs": 4,
+      "diameter": "3/4\"",
+      "length": "4-1/2\"",
+      "torque": "150Ft/Lbs"
+    },
+    "1500": {
+      "wrench": "1-1/4\"",
+      "studs": 4,
+      "diameter": "3/4\"",
+      "length": "4-1/2\"",
+      "torque": "150Ft/Lbs"
+    },
+    "2500": {
+      "wrench": "1-1/4\"",
+      "studs": 4,
+      "diameter": "3/4\"",
+      "length": "5\"",
+      "torque": "150Ft/Lbs"
+    }
+  },
+  "1\"": {
+    "150": {
+      "wrench": "7/8\"",
+      "studs": 4,
+      "diameter": "1/2\"",
+      "length": "2-1/2\"",
+      "torque": "45Ft/Lbs"
+    },
+    "300": {
+      "wrench": "1-1/16\"",
+      "studs": 4,
+      "diameter": "5/8\"",
+      "length": "3\"",
+      "torque": "90Ft/Lbs"
+    },
+    "600": {
+      "wrench": "1-1/16\"",
+      "studs": 4,
+      "diameter": "5/8\"",
+      "length": "3-1/2\"",
+      "torque": "90Ft/Lbs"
+    },
+    "900": {
+      "wrench": "1-7/16\"",
+      "studs": 4,
+      "diameter": "7/8\"",
+      "length": "5\"",
+      "torque": "240Ft/Lbs"
+    },
+    "1500": {
+      "wrench": "1-7/16\"",
+      "studs": 4,
+      "diameter": "7/8\"",
+      "length": "5\"",
+      "torque": "240Ft/Lbs"
+    },
+    "2500": {
+      "wrench": "1-7/16\"",
+      "studs": 4,
+      "diameter": "7/8\"",
+      "length": "5-1/2\"",
+      "torque": "240Ft/Lbs"
+    }
+  },
+  "1-1/4\"": {
+    "150": {
+      "wrench": "7/8\"",
+      "studs": 4,
+      "diameter": "1/2\"",
+      "length": "2-3/4\"",
+      "torque": "45Ft/Lbs"
+    },
+    "300": {
+      "wrench": "1-1/16\"",
+      "studs": 4,
+      "diameter": "5/8\"",
+      "length": "3-1/4\"",
+      "torque": "90Ft/Lbs"
+    },
+    "600": {
+      "wrench": "1-1/16\"",
+      "studs": 4,
+      "diameter": "5/8\"",
+      "length": "3-3/4\"",
+      "torque": "90Ft/Lbs"
+    },
+    "900": {
+      "wrench": "1-7/16\"",
+      "studs": 4,
+      "diameter": "7/8\"",
+      "length": "5\"",
+      "torque": "240Ft/Lbs"
+    },
+    "1500": {
+      "wrench": "1-7/16\"",
+      "studs": 4,
+      "diameter": "7/8\"",
+      "length": "5\"",
+      "torque": "240Ft/Lbs"
+    },
+    "2500": {
+      "wrench": "1-5/8\"",
+      "studs": 4,
+      "diameter": "1\"",
+      "length": "6\"",
+      "torque": "368Ft/Lbs"
+    }
+  },
+  "1-1/2\"": {
+    "150": {
+      "wrench": "7/8\"",
+      "studs": 4,
+      "diameter": "1/2\"",
+      "length": "2-3/4\"",
+      "torque": "45Ft/Lbs"
+    },
+    "300": {
+      "wrench": "1-1/4\"",
+      "studs": 4,
+      "diameter": "3/4\"",
+      "length": "3-1/2\"",
+      "torque": "150Ft/Lbs"
+    },
+    "600": {
+      "wrench": "1-1/4\"",
+      "studs": 4,
+      "diameter": "3/4\"",
+      "length": "4-1/4\"",
+      "torque": "150Ft/Lbs"
+    },
+    "900": {
+      "wrench": "1-5/8\"",
+      "studs": 4,
+      "diameter": "1\"",
+      "length": "5-1/2\"",
+      "torque": "368Ft/Lbs"
+    },
+    "1500": {
+      "wrench": "1-5/8\"",
+      "studs": 4,
+      "diameter": "1\"",
+      "length": "5-1/2\"",
+      "torque": "368Ft/Lbs"
+    },
+    "2500": {
+      "wrench": "1-13/16\"",
+      "studs": 4,
+      "diameter": "1-1/8\"",
+      "length": "6-3/4\"",
+      "torque": "533Ft/Lbs"
+    }
+  },
+  "2\"": {
+    "150": {
+      "wrench": "1-1/16\"",
+      "studs": 4,
+      "diameter": "5/8\"",
+      "length": "3-1/4\"",
+      "torque": "90Ft/Lbs"
+    },
+    "300": {
+      "wrench": "1-1/16\"",
+      "studs": 8,
+      "diameter": "5/8\"",
+      "length": "3-1/2\"",
+      "torque": "90Ft/Lbs"
+    },
+    "600": {
+      "wrench": "1-1/16\"",
+      "studs": 8,
+      "diameter": "5/8\"",
+      "length": "4-1/4\"",
+      "torque": "90Ft/Lbs"
+    },
+    "900": {
+      "wrench": "1-7/16\"",
+      "studs": 8,
+      "diameter": "7/8\"",
+      "length": "5-3/4\"",
+      "torque": "240Ft/Lbs"
+    },
+    "1500": {
+      "wrench": "1-7/16\"",
+      "studs": 8,
+      "diameter": "7/8\"",
+      "length": "5-3/4\"",
+      "torque": "240Ft/Lbs"
+    },
+    "2500": {
+      "wrench": "1-5/8\"",
+      "studs": 8,
+      "diameter": "1\"",
+      "length": "7\"",
+      "torque": "368Ft/Lbs"
+    }
+  },
+  "2-1/2\"": {
+    "150": {
+      "wrench": "1-1/16\"",
+      "studs": 4,
+      "diameter": "5/8\"",
+      "length": "3-1/2\"",
+      "torque": "90Ft/Lbs"
+    },
+    "300": {
+      "wrench": "1-1/4\"",
+      "studs": 8,
+      "diameter": "3/4\"",
+      "length": "4\"",
+      "torque": "150Ft/Lbs"
+    },
+    "600": {
+      "wrench": "1-1/4\"",
+      "studs": 8,
+      "diameter": "3/4\"",
+      "length": "4-3/4\"",
+      "torque": "150Ft/Lbs"
+    },
+    "900": {
+      "wrench": "1-5/8\"",
+      "studs": 8,
+      "diameter": "1\"",
+      "length": "6-1/4\"",
+      "torque": "368Ft/Lbs"
+    },
+    "1500": {
+      "wrench": "1-5/8\"",
+      "studs": 8,
+      "diameter": "1\"",
+      "length": "6-1/4\"",
+      "torque": "368Ft/Lbs"
+    },
+    "2500": {
+      "wrench": "1-13/16\"",
+      "studs": 8,
+      "diameter": "1-1/8\"",
+      "length": "7-3/4\"",
+      "torque": "533Ft/Lbs"
+    }
+  },
+  "3\"": {
+    "150": {
+      "wrench": "1-1/16\"",
+      "studs": 4,
+      "diameter": "5/8\"",
+      "length": "3-1/2\"",
+      "torque": "90Ft/Lbs"
+    },
+    "300": {
+      "wrench": "1-1/4\"",
+      "studs": 8,
+      "diameter": "3/4\"",
+      "length": "4-1/4\"",
+      "torque": "150Ft/Lbs"
+    },
+    "600": {
+      "wrench": "1-1/4\"",
+      "studs": 8,
+      "diameter": "3/4\"",
+      "length": "5\"",
+      "torque": "150Ft/Lbs"
+    },
+    "900": {
+      "wrench": "1-7/16\"",
+      "studs": 8,
+      "diameter": "7/8\"",
+      "length": "5-3/4\"",
+      "torque": "240Ft/Lbs"
+    },
+    "1500": {
+      "wrench": "1-13/16\"",
+      "studs": 8,
+      "diameter": "1-1/8\"",
+      "length": "7\"",
+      "torque": "533Ft/Lbs"
+    },
+    "2500": {
+      "wrench": "2\"",
+      "studs": 8,
+      "diameter": "1-1/4\"",
+      "length": "8-3/4\"",
+      "torque": "750Ft/Lbs"
+    }
+  },
+  "3-1/2\"": {
+    "150": {
+      "wrench": "1-1/16\"",
+      "studs": 8,
+      "diameter": "5/8\"",
+      "length": "3-1/2\"",
+      "torque": "90Ft/Lbs"
+    },
+    "300": {
+      "wrench": "1-1/4\"",
+      "studs": 8,
+      "diameter": "3/4\"",
+      "length": "4-1/4\"",
+      "torque": "150Ft/Lbs"
+    },
+    "600": {
+      "wrench": "1-7/16\"",
+      "studs": 8,
+      "diameter": "7/8\"",
+      "length": "5-1/2\"",
+      "torque": "240Ft/Lbs"
+    }
+  },
+  "4\"": {
+    "150": {
+      "wrench": "1-1/16\"",
+      "studs": 8,
+      "diameter": "5/8\"",
+      "length": "3-1/2\"",
+      "torque": "90Ft/Lbs"
+    },
+    "300": {
+      "wrench": "1-1/4\"",
+      "studs": 8,
+      "diameter": "3/4\"",
+      "length": "4-1/2\"",
+      "torque": "150Ft/Lbs"
+    },
+    "600": {
+      "wrench": "1-7/16\"",
+      "studs": 8,
+      "diameter": "7/8\"",
+      "length": "5-3/4\"",
+      "torque": "240Ft/Lbs"
+    },
+    "900": {
+      "wrench": "1-13/16\"",
+      "studs": 8,
+      "diameter": "1-1/8\"",
+      "length": "6-3/4\"",
+      "torque": "533Ft/Lbs"
+    },
+    "1500": {
+      "wrench": "2\"",
+      "studs": 8,
+      "diameter": "1-1/4\"",
+      "length": "7-3/4\"",
+      "torque": "750Ft/Lbs"
+    },
+    "2500": {
+      "wrench": "2-3/8\"",
+      "studs": 8,
+      "diameter": "1-1/2\"",
+      "length": "10\"",
+      "torque": "1200Ft/Lbs"
+    }
+  },
+  "5\"": {
+    "150": {
+      "wrench": "1-1/4\"",
+      "studs": 8,
+      "diameter": "3/4\"",
+      "length": "3-3/4\"",
+      "torque": "150Ft/Lbs"
+    },
+    "300": {
+      "wrench": "1-1/4\"",
+      "studs": 8,
+      "diameter": "3/4\"",
+      "length": "4-3/4\"",
+      "torque": "150Ft/Lbs"
+    },
+    "600": {
+      "wrench": "1-5/8\"",
+      "studs": 8,
+      "diameter": "1\"",
+      "length": "6-1/2\"",
+      "torque": "368Ft/Lbs"
+    },
+    "900": {
+      "wrench": "2\"",
+      "studs": 8,
+      "diameter": "1-1/4\"",
+      "length": "7-1/2\"",
+      "torque": "750Ft/Lbs"
+    },
+    "1500": {
+      "wrench": "2-3/8\"",
+      "studs": 8,
+      "diameter": "1-1/2\"",
+      "length": "9-3/4\"",
+      "torque": "1200Ft/Lbs"
+    },
+    "2500": {
+      "wrench": "2-3/4\"",
+      "studs": 8,
+      "diameter": "1-3/4\"",
+      "length": "11-3/4\"",
+      "torque": "2250Ft/Lbs"
+    }
+  },
+  "6\"": {
+    "150": {
+      "wrench": "1-1/4\"",
+      "studs": 8,
+      "diameter": "3/4\"",
+      "length": "4\"",
+      "torque": "150Ft/Lbs"
+    },
+    "300": {
+      "wrench": "1-1/4\"",
+      "studs": 12,
+      "diameter": "3/4\"",
+      "length": "4-3/4\"",
+      "torque": "150Ft/Lbs"
+    },
+    "600": {
+      "wrench": "1-5/8\"",
+      "studs": 12,
+      "diameter": "1\"",
+      "length": "6-3/4\"",
+      "torque": "368Ft/Lbs"
+    },
+    "900": {
+      "wrench": "1-13/16\"",
+      "studs": 12,
+      "diameter": "1-1/8\"",
+      "length": "7-1/2\"",
+      "torque": "533Ft/Lbs"
+    },
+    "1500": {
+      "wrench": "2-3/16\"",
+      "studs": 12,
+      "diameter": "1-3/8\"",
+      "length": "10-1/4\"",
+      "torque": "1020Ft/Lbs"
+    },
+    "2500": {
+      "wrench": "3-1/8\"",
+      "studs": 8,
+      "diameter": "2\"",
+      "length": "13-1/2\"",
+      "torque": "3300Ft/Lbs"
+    }
+  },
+  "8\"": {
+    "150": {
+      "wrench": "1-1/4\"",
+      "studs": 8,
+      "diameter": "3/4\"",
+      "length": "4-1/4\"",
+      "torque": "150Ft/Lbs"
+    },
+    "300": {
+      "wrench": "1-7/16\"",
+      "studs": 12,
+      "diameter": "7/8\"",
+      "length": "5-1/2\"",
+      "torque": "240Ft/Lbs"
+    },
+    "600": {
+      "wrench": "1-13/16\"",
+      "studs": 12,
+      "diameter": "1-1/8\"",
+      "length": "7-1/2\"",
+      "torque": "533Ft/Lbs"
+    },
+    "900": {
+      "wrench": "2-3/16\"",
+      "studs": 12,
+      "diameter": "1-3/8\"",
+      "length": "8-3/4\"",
+      "torque": "1020Ft/Lbs"
+    },
+    "1500": {
+      "wrench": "2-9/16\"",
+      "studs": 12,
+      "diameter": "1-5/8\"",
+      "length": "11-1/2\"",
+      "torque": "1650Ft/Lbs"
+    },
+    "2500": {
+      "wrench": "3-1/8\"",
+      "studs": 12,
+      "diameter": "2\"",
+      "length": "15\"",
+      "torque": "3300Ft/Lbs"
+    }
+  },
+  "10\"": {
+    "150": {
+      "wrench": "1-7/16\"",
+      "studs": 12,
+      "diameter": "7/8\"",
+      "length": "4-1/2\"",
+      "torque": "240Ft/Lbs"
+    },
+    "300": {
+      "wrench": "1-5/8\"",
+      "studs": 16,
+      "diameter": "1\"",
+      "length": "6-1/4\"",
+      "torque": "368Ft/Lbs"
+    },
+    "600": {
+      "wrench": "2\"",
+      "studs": 16,
+      "diameter": "1-1/4\"",
+      "length": "8-1/2\"",
+      "torque": "750Ft/Lbs"
+    },
+    "900": {
+      "wrench": "2-3/16\"",
+      "studs": 20,
+      "diameter": "1-3/8\"",
+      "length": "9-1/4\"",
+      "torque": "1020Ft/Lbs"
+    },
+    "1500": {
+      "wrench": "2-15/16\"",
+      "studs": 12,
+      "diameter": "1-7/8\"",
+      "length": "13-1/4\"",
+      "torque": "3000Ft/Lbs"
+    },
+    "2500": {
+      "wrench": "3-7/8\"",
+      "studs": 12,
+      "diameter": "2-1/2\"",
+      "length": "19-1/4\"",
+      "torque": "6600Ft/Lbs"
+    }
+  },
+  "12\"": {
+    "150": {
+      "wrench": "1-7/16\"",
+      "studs": 12,
+      "diameter": "7/8\"",
+      "length": "4-3/4\"",
+      "torque": "240Ft/Lbs"
+    },
+    "300": {
+      "wrench": "1-13/16\"",
+      "studs": 16,
+      "diameter": "1-1/8\"",
+      "length": "6-3/4\"",
+      "torque": "533Ft/Lbs"
+    },
+    "600": {
+      "wrench": "2\"",
+      "studs": 20,
+      "diameter": "1-1/4\"",
+      "length": "8-3/4\"",
+      "torque": "750Ft/Lbs"
+    },
+    "900": {
+      "wrench": "2-3/16\"",
+      "studs": 20,
+      "diameter": "1-3/8\"",
+      "length": "10\"",
+      "torque": "1020Ft/Lbs"
+    },
+    "1500": {
+      "wrench": "3-1/8\"",
+      "studs": 16,
+      "diameter": "2\"",
+      "length": "14-3/4\"",
+      "torque": "3300Ft/Lbs"
+    },
+    "2500": {
+      "wrench": "4-1/4\"",
+      "studs": 12,
+      "diameter": "2-3/4\"",
+      "length": "21-1/4\"",
+      "torque": "8880Ft/Lbs"
+    }
+  },
+  "14\"": {
+    "150": {
+      "wrench": "1-5/8\"",
+      "studs": 12,
+      "diameter": "1\"",
+      "length": "5-1/4\"",
+      "torque": "368Ft/Lbs"
+    },
+    "300": {
+      "wrench": "1-13/16\"",
+      "studs": 20,
+      "diameter": "1-1/8\"",
+      "length": "7\"",
+      "torque": "533Ft/Lbs"
+    },
+    "600": {
+      "wrench": "2-3/16\"",
+      "studs": 20,
+      "diameter": "1-3/8\"",
+      "length": "9-1/4\"",
+      "torque": "1020Ft/Lbs"
+    },
+    "900": {
+      "wrench": "2-3/8\"",
+      "studs": 20,
+      "diameter": "1-1/2\"",
+      "length": "10-3/4\"",
+      "torque": "1200Ft/Lbs"
+    },
+    "1500": {
+      "wrench": "3-1/2\"",
+      "studs": 16,
+      "diameter": "2-1/4\"",
+      "length": "16\"",
+      "torque": "4770Ft/Lbs"
+    }
+  },
+  "16\"": {
+    "150": {
+      "wrench": "1-5/8\"",
+      "studs": 16,
+      "diameter": "1\"",
+      "length": "5-1/4\"",
+      "torque": "368Ft/Lbs"
+    },
+    "300": {
+      "wrench": "2\"",
+      "studs": 20,
+      "diameter": "1-1/4\"",
+      "length": "7-1/2\"",
+      "torque": "750Ft/Lbs"
+    },
+    "600": {
+      "wrench": "2-3/8\"",
+      "studs": 20,
+      "diameter": "1-1/2\"",
+      "length": "10\"",
+      "torque": "1200Ft/Lbs"
+    },
+    "900": {
+      "wrench": "2-15/16\"",
+      "studs": 20,
+      "diameter": "1-5/8\"",
+      "length": "11-1/4\"",
+      "torque": "1650Ft/Lbs"
+    },
+    "1500": {
+      "wrench": "3-7/8\"",
+      "studs": 16,
+      "diameter": "2-1/2\"",
+      "length": "17-1/2\"",
+      "torque": "6600Ft/Lbs"
+    }
+  },
+  "18\"": {
+    "150": {
+      "wrench": "1-13/16\"",
+      "studs": 16,
+      "diameter": "1-1/8\"",
+      "length": "5-3/4\"",
+      "torque": "533Ft/Lbs"
+    },
+    "300": {
+      "wrench": "2\"",
+      "studs": 24,
+      "diameter": "1-1/4\"",
+      "length": "7-3/4\"",
+      "torque": "750Ft/Lbs"
+    },
+    "600": {
+      "wrench": "2-9/16\"",
+      "studs": 20,
+      "diameter": "1-5/8\"",
+      "length": "10-3/4\"",
+      "torque": "1650Ft/Lbs"
+    },
+    "900": {
+      "wrench": "2-9/16\"",
+      "studs": 20,
+      "diameter": "1-7/8\"",
+      "length": "12-3/4\"",
+      "torque": "3000Ft/Lbs"
+    },
+    "1500": {
+      "wrench": "4-1/4\"",
+      "studs": 16,
+      "diameter": "2-3/4\"",
+      "length": "19-1/2\"",
+      "torque": "8880Ft/Lbs"
+    }
+  },
+  "20\"": {
+    "150": {
+      "wrench": "1-13/16\"",
+      "studs": 20,
+      "diameter": "1-1/8\"",
+      "length": "6-1/4\"",
+      "torque": "533Ft/Lbs"
+    },
+    "300": {
+      "wrench": "2\"",
+      "studs": 24,
+      "diameter": "1-1/4\"",
+      "length": "8\"",
+      "torque": "750Ft/Lbs"
+    },
+    "600": {
+      "wrench": "2-9/16\"",
+      "studs": 24,
+      "diameter": "1-5/8\"",
+      "length": "11-1/4\"",
+      "torque": "1650Ft/Lbs"
+    },
+    "900": {
+      "wrench": "3-1/8\"",
+      "studs": 20,
+      "diameter": "2\"",
+      "length": "13-3/4\"",
+      "torque": "3300Ft/Lbs"
+    },
+    "1500": {
+      "wrench": "4-5/8\"",
+      "studs": 16,
+      "diameter": "3\"",
+      "length": "21-1/4\"",
+      "torque": "N/A"
+    }
+  },
+  "24\"": {
+    "150": {
+      "wrench": "2\"",
+      "studs": 20,
+      "diameter": "1-1/4\"",
+      "length": "6-3/4\"",
+      "torque": "750Ft/Lbs"
+    },
+    "300": {
+      "wrench": "2-3/8\"",
+      "studs": 24,
+      "diameter": "1-1/2\"",
+      "length": "9\"",
+      "torque": "1200Ft/Lbs"
+    },
+    "600": {
+      "wrench": "2-15/16\"",
+      "studs": 24,
+      "diameter": "1-7/8\"",
+      "length": "13\"",
+      "torque": "3000Ft/Lbs"
+    },
+    "900": {
+      "wrench": "3-7/8\"",
+      "studs": 20,
+      "diameter": "2-1/2\"",
+      "length": "17-1/4\"",
+      "torque": "6600Ft/Lbs"
+    },
+    "1500": {
+      "wrench": "5-3/8\"",
+      "studs": 16,
+      "diameter": "3-1/2\"",
+      "length": "24-1/4\"",
+      "torque": "N/A"
+    }
+  },
+  "26\"": {
+    "150": {
+      "wrench": "2\"",
+      "studs": 24,
+      "diameter": "1-1/4\"",
+      "length": "7\"",
+      "torque": "750Ft/Lbs"
+    },
+    "300": {
+      "wrench": "2-9/16\"",
+      "studs": 28,
+      "diameter": "1-5/8\"",
+      "length": "10-3/4\"",
+      "torque": "1650Ft/Lbs"
+    }
+  },
+  "28\"": {
+    "150": {
+      "wrench": "2\"",
+      "studs": 28,
+      "diameter": "1-1/4\"",
+      "length": "7-1/4\"",
+      "torque": "750Ft/Lbs"
+    },
+    "300": {
+      "wrench": "2-9/16\"",
+      "studs": 28,
+      "diameter": "1-5/8\"",
+      "length": "11-1/4\"",
+      "torque": "1650Ft/Lbs"
+    }
+  },
+  "30\"": {
+    "150": {
+      "wrench": "2\"",
+      "studs": 28,
+      "diameter": "1-1/4\"",
+      "length": "8-1/4\"",
+      "torque": "750Ft/Lbs"
+    },
+    "300": {
+      "wrench": "2-3/4\"",
+      "studs": 28,
+      "diameter": "1-3/4\"",
+      "length": "11-1/4\"",
+      "torque": "2250Ft/Lbs"
+    }
+  },
+  "36\"": {
+    "150": {
+      "wrench": "2-3/8\"",
+      "studs": 32,
+      "diameter": "1-1/2\"",
+      "length": "8-3/4\"",
+      "torque": "1200Ft/Lbs"
+    },
+    "300": {
+      "wrench": "3-1/8\"",
+      "studs": 32,
+      "diameter": "2\"",
+      "length": "12-3/4\"",
+      "torque": "3300Ft/Lbs"
+    }
+  },
+  "42\"": {
+    "150": {
+      "wrench": "2-3/8\"",
+      "studs": 36,
+      "diameter": "1-1/2\"",
+      "length": "9\"",
+      "torque": "1200Ft/Lbs"
+    },
+    "300": {
+      "wrench": "3-1/8\"",
+      "studs": 36,
+      "diameter": "2\"",
+      "length": "13-3/4\"",
+      "torque": "3300Ft/Lbs"
+    }
+  }
+};
+    const torquePatterns = {"4": [1, 3, 2, 4], "8": [1, 8, 4, 6, 2, 7, 3, 5], "12": [1, 5, 9, 3, 7, 11, 2, 6, 10, 4, 8, 12], "16": [1, 9, 5, 13, 3, 11, 7, 15, 2, 10, 6, 14, 4, 12, 8, 16], "20": [1, 13, 5, 17, 9, 3, 15, 7, 19, 11, 2, 14, 6, 18, 10, 4, 16, 8, 20, 12], "24": [1, 9, 17, 5, 13, 21, 3, 11, 19, 7, 15, 23, 2, 10, 18, 6, 14, 22, 4, 12, 20, 8, 16, 24], "28": [1, 26, 9, 5, 13, 17, 21, 3, 28, 11, 7, 15, 19, 23, 2, 25, 10, 6, 14, 18, 22, 4, 27, 12, 8, 16, 20, 24], "32": [1, 29, 26, 17, 5, 9, 13, 21, 3, 31, 28, 11, 7, 15, 19, 23, 2, 30, 25, 18, 6, 10, 14, 22, 4, 32, 27, 12, 8, 16, 20, 24], "36": [1, 31, 15, 29, 5, 23, 11, 19, 25, 3, 13, 27, 7, 33, 17, 35, 9, 21, 2, 32, 16, 30, 6, 24, 12, 20, 26, 4, 14, 28, 8, 34, 18, 36, 10, 22]};
+
+    let currentSize = null;
+    let currentClass = null;
+    let currentBolts = 0;
+    let currentStep = 0; // 0 = show overview (all bolts numbered), 1..N = active tightening step
+    let playTimer = null;
+
+    const ALL_CLASSES = ['150', '300', '600', '900', '1500', '2500'];
+
+    const sizeSelect = document.getElementById('size-select');
+    const classPills = document.getElementById('class-pills');
+    const specsContainer = document.getElementById('specs-container');
+    const svgStage = document.getElementById('svg-stage');
+    const patternMeta = document.getElementById('pattern-meta');
+    const boltCountBadge = document.getElementById('bolt-count-badge');
+    const seqChips = document.getElementById('seq-chips');
+    const stepIndicator = document.getElementById('step-indicator');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+    const btnPlay = document.getElementById('btn-play');
+    const btnReset = document.getElementById('btn-reset');
+    const playLabel = document.getElementById('play-label');
+    const playIcon = document.getElementById('play-icon');
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeLabel = document.getElementById('theme-label');
+
+    // Theme toggle
+    function setTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      themeLabel.textContent = theme === 'dark' ? 'Light' : 'Dark';
+      try { localStorage.setItem('flange-theme', theme); } catch (_) {}
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+      setTheme(cur === 'dark' ? 'light' : 'dark');
+    });
+
+    try {
+      const saved = localStorage.getItem('flange-theme');
+      if (saved === 'light' || saved === 'dark') setTheme(saved);
+    } catch (_) {}
+
+    // Populate sizes (already sorted numerically)
+    function init() {
+      const sizes = Object.keys(flangeData);
+      sizeSelect.innerHTML = '';
+      sizes.forEach(size => {
+        const opt = document.createElement('option');
+        opt.value = size;
+        opt.textContent = size;
+        sizeSelect.appendChild(opt);
+      });
+
+      sizeSelect.addEventListener('change', () => {
+        const preferred = currentClass;
+        currentSize = sizeSelect.value;
+        populateClasses(currentSize, preferred);
+        renderAll();
+      });
+
+      btnPrev.addEventListener('click', () => {
+        stopPlay();
+        if (currentStep > 0) {
+          currentStep--;
+          updatePatternState();
+        }
+      });
+
+      btnNext.addEventListener('click', () => {
+        stopPlay();
+        if (currentStep < currentBolts) {
+          currentStep++;
+          updatePatternState();
+        }
+      });
+
+      btnReset.addEventListener('click', () => {
+        stopPlay();
+        currentStep = 0;
+        updatePatternState();
+      });
+
+      btnPlay.addEventListener('click', () => {
+        if (playTimer) {
+          stopPlay();
+        } else {
+          startPlay();
+        }
+      });
+
+      // Default to first size & class
+      currentSize = sizes[0];
+      sizeSelect.value = currentSize;
+      populateClasses(currentSize, '150');
+      renderAll();
+    }
+
+    function populateClasses(size, preferredClass) {
+      const available = Object.keys(flangeData[size]);
+
+      // Keep preferred class if available, otherwise fall back to nearest lower available class
+      if (available.includes(preferredClass)) {
+        currentClass = preferredClass;
+      } else {
+        const target = parseInt(preferredClass, 10);
+        const lower = available.filter(c => parseInt(c, 10) < target);
+        currentClass = lower.length ? lower[lower.length - 1] : available[0];
+      }
+
+      classPills.innerHTML = '';
+      ALL_CLASSES.forEach(cls => {
+        const isAvailable = available.includes(cls);
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        pill.className = 'pill' + (isAvailable && cls === currentClass ? ' active' : '');
+        pill.textContent = cls + '#';
+        pill.dataset.cls = cls;
+        pill.disabled = !isAvailable;
+        pill.setAttribute('aria-pressed', String(isAvailable && cls === currentClass));
+        pill.title = isAvailable
+          ? `Select ${size} ${cls}#`
+          : `Class ${cls}# is not available for ${size}`;
+
+        if (isAvailable) {
+          pill.addEventListener('click', () => {
+            currentClass = cls;
+            syncPills();
+            renderAll();
+          });
+        }
+        classPills.appendChild(pill);
+      });
+    }
+
+    function syncPills() {
+      classPills.querySelectorAll('.pill').forEach(p => {
+        const isActive = !p.disabled && p.dataset.cls === currentClass;
+        p.classList.toggle('active', isActive);
+        p.setAttribute('aria-pressed', String(isActive));
+      });
+    }
+
+    function renderAll() {
+      stopPlay();
+      const spec = flangeData[currentSize]?.[currentClass];
+      if (!spec) return;
+
+      const isNA = spec.torque === 'N/A';
+
+      specsContainer.innerHTML = `
+        <div class="result-banner">
+          <div class="result-title">${currentSize} ${currentClass}# RF Flange</div>
+          <span class="badge">${spec.studs} Studs</span>
+        </div>
+
+        <div class="specs-grid">
+          <div class="spec-tile">
+            <div class="spec-label">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+              Size of Wrench
+            </div>
+            <div class="spec-value">${spec.wrench}</div>
+          </div>
+
+          <div class="spec-tile">
+            <div class="spec-label">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+              Number of Studs
+            </div>
+            <div class="spec-value">${spec.studs}</div>
+          </div>
+
+          <div class="spec-tile">
+            <div class="spec-label">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><line x1="4" y1="20" x2="20" y2="4"/></svg>
+              Diameter of Studs
+            </div>
+            <div class="spec-value">${spec.diameter}</div>
+          </div>
+
+          <div class="spec-tile">
+            <div class="spec-label">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 6H3"/><path d="M10 12H3"/><path d="M10 18H3"/><path d="M21 12v6"/><path d="M18 15h6"/></svg>
+              Length of Studs
+            </div>
+            <div class="spec-value">${spec.length}</div>
+          </div>
+
+          <div class="spec-tile wide">
+            <div class="spec-label">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="M4.9 4.9l2.9 2.9"/><path d="M2 12h4"/><circle cx="12" cy="12" r="4"/></svg>
+              Recommended Torque
+            </div>
+            <div class="spec-value ${isNA ? 'na' : 'torque'}">${spec.torque}</div>
+          </div>
+        </div>
+      `;
+
+      // Render torque pattern if bolt count changed
+      if (currentBolts !== spec.studs) {
+        currentBolts = spec.studs;
+        currentStep = 0;
+        buildTorqueDiagram(currentBolts);
+      } else {
+        currentStep = 0;
+        updatePatternState();
+      }
+    }
+
+    function hexPoints(cx, cy, r) {
+      const pts = [];
+      for (let i = 0; i < 6; i++) {
+        const a = (Math.PI / 3) * i - Math.PI / 6;
+        pts.push(`${(cx + r * Math.cos(a)).toFixed(2)},${(cy + r * Math.sin(a)).toFixed(2)}`);
+      }
+      return pts.join(' ');
+    }
+
+    function buildTorqueDiagram(count) {
+      const seq = torquePatterns[count];
+      boltCountBadge.textContent = `${count} Bolt`;
+      patternMeta.textContent = `Tightening sequence for ${count}-stud flange`;
+      document.getElementById('seq-raw-label').textContent = seq.join(',');
+
+      const size = 400;
+      const cx = size / 2;
+      const cy = size / 2;
+      const ringOuter = 148;
+      const ringInner = 98;
+      const boltRadius = 123;
+      const labelRadius = count >= 28 ? 174 : 171;
+      const hexR = count >= 32 ? 8.5 : count >= 24 ? 10 : count >= 16 ? 12 : 14;
+      const fontSize = count >= 32 ? 11.5 : count >= 24 ? 12.5 : 14;
+
+      // Map step number -> (x, y)
+      const positions = {};
+      seq.forEach((stepNum, idx) => {
+        const angle = (2 * Math.PI * idx) / count - Math.PI / 2;
+        positions[stepNum] = {
+          x: cx + boltRadius * Math.cos(angle),
+          y: cy + boltRadius * Math.sin(angle),
+          lx: cx + labelRadius * Math.cos(angle),
+          ly: cy + labelRadius * Math.sin(angle)
+        };
+      });
+
+      let linesSvg = '';
+      for (let s = 1; s < count; s++) {
+        const a = positions[s];
+        const b = positions[s + 1];
+        linesSvg += `<line id="line-${s}" x1="${a.x.toFixed(2)}" y1="${a.y.toFixed(2)}" x2="${b.x.toFixed(2)}" y2="${b.y.toFixed(2)}" stroke="transparent" stroke-width="2" stroke-linecap="round" />`;
+      }
+
+      let boltsSvg = '';
+      seq.forEach(stepNum => {
+        const p = positions[stepNum];
+        boltsSvg += `
+          <g class="bolt-node" data-step="${stepNum}">
+            <circle id="pulse-${stepNum}" cx="${p.x.toFixed(2)}" cy="${p.y.toFixed(2)}" r="${(hexR + 5).toFixed(1)}" fill="none" stroke="transparent" stroke-width="2.5" />
+            <polygon id="hex-${stepNum}" points="${hexPoints(p.x, p.y, hexR)}" fill="var(--bolt-idle)" stroke="var(--bolt-idle-stroke)" stroke-width="1.5" />
+            <text id="label-${stepNum}" class="bolt-label" x="${p.lx.toFixed(2)}" y="${p.ly.toFixed(2)}" text-anchor="middle" dominant-baseline="central" font-size="${fontSize}" fill="var(--text-secondary)">${stepNum}</text>
+          </g>
+        `;
+      });
+
+      svgStage.innerHTML = `
+        <svg viewBox="0 0 ${size} ${size}" role="img" aria-label="${count} bolt flange torque pattern">
+          <!-- Flange Ring -->
+          <circle cx="${cx}" cy="${cy}" r="${ringOuter}" fill="var(--ring-body)" stroke="var(--ring-stroke)" stroke-width="2" />
+          <circle cx="${cx}" cy="${cy}" r="${boltRadius}" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="1" stroke-dasharray="4 4" />
+          <circle cx="${cx}" cy="${cy}" r="${ringInner}" fill="var(--ring-inner)" stroke="var(--ring-stroke)" stroke-width="2" />
+
+          <!-- Center Readout -->
+          <text id="center-step" x="${cx}" y="${cy - 8}" text-anchor="middle" dominant-baseline="central" font-size="34" font-weight="800" fill="var(--text)">${count}</text>
+          <text id="center-sub" x="${cx}" y="${cy + 22}" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="var(--text-secondary)" letter-spacing="0.08em">BOLT PATTERN</text>
+
+          <!-- Guide Lines -->
+          <g>${linesSvg}</g>
+
+          <!-- Bolts & Labels -->
+          <g>${boltsSvg}</g>
+        </svg>
+      `;
+
+      // Attach click handlers on bolts
+      svgStage.querySelectorAll('.bolt-node').forEach(node => {
+        node.addEventListener('click', () => {
+          stopPlay();
+          currentStep = parseInt(node.dataset.step, 10);
+          updatePatternState();
+        });
+      });
+
+      // Build sequence chips (1..count in tightening order)
+      seqChips.innerHTML = '';
+      for (let i = 1; i <= count; i++) {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'seq-chip';
+        chip.textContent = i;
+        chip.dataset.step = i;
+        chip.addEventListener('click', () => {
+          stopPlay();
+          currentStep = i;
+          updatePatternState();
+        });
+        seqChips.appendChild(chip);
+      }
+
+      updatePatternState();
+    }
+
+    function updatePatternState() {
+      const centerStep = document.getElementById('center-step');
+      const centerSub = document.getElementById('center-sub');
+
+      for (let s = 1; s <= currentBolts; s++) {
+        const hex = document.getElementById(`hex-${s}`);
+        const lbl = document.getElementById(`label-${s}`);
+        const pulse = document.getElementById(`pulse-${s}`);
+        if (!hex || !lbl || !pulse) continue;
+
+        pulse.classList.remove('pulse-ring');
+        pulse.setAttribute('stroke', 'transparent');
+
+        if (currentStep === 0) {
+          hex.setAttribute('fill', 'var(--bolt-idle)');
+          hex.setAttribute('stroke', 'var(--bolt-idle-stroke)');
+          lbl.setAttribute('fill', 'var(--text)');
+        } else if (s < currentStep) {
+          hex.setAttribute('fill', 'var(--emerald)');
+          hex.setAttribute('stroke', '#34d399');
+          lbl.setAttribute('fill', 'var(--emerald)');
+        } else if (s === currentStep) {
+          hex.setAttribute('fill', 'var(--amber)');
+          hex.setAttribute('stroke', '#fcd34d');
+          lbl.setAttribute('fill', 'var(--amber)');
+          pulse.setAttribute('stroke', 'var(--amber)');
+          pulse.classList.add('pulse-ring');
+        } else {
+          hex.setAttribute('fill', 'var(--bolt-idle)');
+          hex.setAttribute('stroke', 'var(--bolt-idle-stroke)');
+          lbl.setAttribute('fill', 'var(--text-muted)');
+        }
+      }
+
+      // Guide lines
+      for (let s = 1; s < currentBolts; s++) {
+        const line = document.getElementById(`line-${s}`);
+        if (!line) continue;
+        if (currentStep > 0 && s === currentStep - 1) {
+          line.setAttribute('stroke', 'var(--amber)');
+          line.setAttribute('stroke-width', '2.5');
+          line.setAttribute('stroke-opacity', '0.9');
+        } else if (currentStep > 0 && s < currentStep - 1) {
+          line.setAttribute('stroke', 'var(--emerald)');
+          line.setAttribute('stroke-width', '1.2');
+          line.setAttribute('stroke-opacity', '0.28');
+        } else {
+          line.setAttribute('stroke', 'transparent');
+        }
+      }
+
+      // Center text
+      if (centerStep && centerSub) {
+        if (currentStep === 0) {
+          centerStep.textContent = currentBolts;
+          centerSub.textContent = 'BOLT PATTERN';
+          centerStep.setAttribute('fill', 'var(--text)');
+        } else {
+          centerStep.textContent = `#${currentStep}`;
+          centerSub.textContent = `OF ${currentBolts} BOLTS`;
+          centerStep.setAttribute('fill', 'var(--amber)');
+        }
+      }
+
+      // Chips
+      seqChips.querySelectorAll('.seq-chip').forEach(chip => {
+        const s = parseInt(chip.dataset.step, 10);
+        chip.classList.toggle('done', currentStep > 0 && s < currentStep);
+        chip.classList.toggle('active', s === currentStep);
+      });
+
+      stepIndicator.textContent = `Step ${currentStep} / ${currentBolts}`;
+      btnPrev.disabled = currentStep <= 0;
+      btnNext.disabled = currentStep >= currentBolts;
+    }
+
+    function startPlay() {
+      if (currentStep >= currentBolts) currentStep = 0;
+      playLabel.textContent = 'Pause';
+      playIcon.innerHTML = '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>';
+      currentStep++;
+      updatePatternState();
+      playTimer = setInterval(() => {
+        if (currentStep >= currentBolts) {
+          stopPlay();
+          return;
+        }
+        currentStep++;
+        updatePatternState();
+      }, 700);
+    }
+
+    function stopPlay() {
+      if (playTimer) {
+        clearInterval(playTimer);
+        playTimer = null;
+      }
+      playLabel.textContent = 'Play';
+      playIcon.innerHTML = '<polygon points="6 4 20 12 6 20 6 4"/>';
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>

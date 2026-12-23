@@ -564,6 +564,91 @@
       color: var(--text-muted);
     }
 
+    /* Android App Download Banner (shown only on Android browsers) */
+    .android-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(59, 130, 246, 0.12));
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .android-banner.visible {
+      display: flex;
+    }
+
+    .android-banner-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .android-banner-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .android-banner-text strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .android-banner-text span {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    .android-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .android-dl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: var(--emerald);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: opacity 0.16s ease;
+    }
+
+    .android-dl-btn:hover {
+      opacity: 0.9;
+    }
+
+    .android-dismiss-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
     @keyframes pulseRing {
       0% { opacity: 0.85; transform: scale(1); }
       100% { opacity: 0; transform: scale(1.6); }
@@ -606,6 +691,32 @@
         <span id="theme-label">Light</span>
       </button>
     </header>
+
+    <div class="android-banner" id="android-banner" role="region" aria-label="Android app download">
+      <div class="android-banner-info">
+        <div class="android-banner-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+            <line x1="12" y1="18" x2="12.01" y2="18"/>
+          </svg>
+        </div>
+        <div class="android-banner-text">
+          <strong>Get the Android App</strong>
+          <span>Works completely offline on your phone</span>
+        </div>
+      </div>
+      <div class="android-banner-actions">
+        <a class="android-dl-btn" href="FlangeBoltGuide.apk" download="FlangeBoltGuide.apk">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Download APK
+        </a>
+        <button class="android-dismiss-btn" id="android-dismiss" type="button" aria-label="Dismiss download banner">&times;</button>
+      </div>
+    </div>
 
     <main class="layout">
       <!-- Left: Selector & Specs -->
@@ -1999,7 +2110,27 @@
       playIcon.innerHTML = '<polygon points="6 4 20 12 6 20 6 4"/>';
     }
 
-    document.addEventListener('DOMContentLoaded', init);
+    function setupAndroidBanner() {
+      const ua = navigator.userAgent || '';
+      const isAndroid = /Android/i.test(ua);
+      const isWebView = /; wv\)/i.test(ua);
+      const banner = document.getElementById('android-banner');
+      const dismissBtn = document.getElementById('android-dismiss');
+      if (!banner || !isAndroid || isWebView) return;
+      try {
+        if (sessionStorage.getItem('flange-android-dismissed') === '1') return;
+      } catch (_) {}
+      banner.classList.add('visible');
+      dismissBtn?.addEventListener('click', () => {
+        banner.classList.remove('visible');
+        try { sessionStorage.setItem('flange-android-dismissed', '1'); } catch (_) {}
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      init();
+      setupAndroidBanner();
+    });
   </script>
 </body>
 </html>
