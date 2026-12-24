@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Flange Bolt &amp; Wrench Size Guide</title>
   <link rel="apple-touch-icon" href="Icon.jpg">
+  <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#0f172a">
   <style>
     :root {
@@ -659,6 +660,174 @@
       transform-origin: center;
       animation: pulseRing 1.3s ease-out infinite;
     }
+
+    /* Recent Cached Flanges */
+    .recent-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    .recent-wrap[hidden] {
+      display: none;
+    }
+
+    .recent-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .recent-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .recent-chip {
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .recent-chip:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: var(--surface-hover);
+    }
+
+    .recent-chip.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Offline Cache Bar */
+    .cache-bar {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 16px;
+      padding: 14px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .cache-status {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .cache-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: var(--text-muted);
+      box-shadow: 0 0 0 4px rgba(148, 163, 184, 0.14);
+    }
+
+    .cache-dot.ready {
+      background: var(--emerald);
+      box-shadow: 0 0 0 4px var(--emerald-soft);
+    }
+
+    .cache-dot.offline {
+      background: var(--amber);
+      box-shadow: 0 0 0 4px var(--amber-soft);
+    }
+
+    .cache-dot.local {
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+
+    .cache-meta {
+      min-width: 0;
+    }
+
+    .cache-meta strong {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .cache-meta span {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      line-height: 1.3;
+    }
+
+    .cache-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cache-btn {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+
+    .cache-btn[hidden] {
+      display: none;
+    }
+
+    .cache-btn:hover:not(:disabled) {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: var(--surface-hover);
+    }
+
+    .cache-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .cache-btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .cache-btn.primary:hover:not(:disabled) {
+      filter: brightness(1.08);
+      color: #fff;
+    }
+
+    .cache-btn.danger:hover:not(:disabled) {
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #ef4444;
+    }
   </style>
 </head>
 <body>
@@ -736,6 +905,11 @@
             <label>Pressure Class</label>
             <div class="class-pills" id="class-pills" role="group" aria-label="Pressure Class"></div>
           </div>
+
+          <div class="recent-wrap" id="recent-wrap" hidden>
+            <span class="recent-label">Recent (Cached)</span>
+            <div class="recent-chips" id="recent-chips" role="group" aria-label="Recently viewed flanges"></div>
+          </div>
         </div>
 
         <div id="specs-container"></div>
@@ -782,6 +956,21 @@
         </div>
       </section>
     </main>
+
+    <section class="cache-bar" id="cache-bar" aria-label="Offline cache controls">
+      <div class="cache-status">
+        <span class="cache-dot local" id="cache-dot" aria-hidden="true"></span>
+        <div class="cache-meta">
+          <strong id="cache-title">Local Cache Active</strong>
+          <span id="cache-subtitle">Saves your last flange &amp; tightening step on this device</span>
+        </div>
+      </div>
+      <div class="cache-actions">
+        <button class="cache-btn primary" id="btn-cache-reload" type="button" hidden>Reload Update</button>
+        <button class="cache-btn" id="btn-cache-update" type="button">Update Cache</button>
+        <button class="cache-btn danger" id="btn-cache-clear" type="button">Clear Cache</button>
+      </div>
+    </section>
 
     <footer class="footer">
       Tool Created by Jawad Al-Saeed
@@ -1702,11 +1891,116 @@
     let currentBolts = 0;
     let currentStep = 0; // 0 = show overview (all bolts numbered), 1..N = active tightening step
     let playTimer = null;
+    let swRegistration = null;
+    let waitingWorker = null;
+    let swMeta = null;
 
     const ALL_CLASSES = ['150', '300', '600', '900', '1500', '2500'];
+    const CACHE_STATE_KEY = 'flange-state-v1';
+    const CACHE_RECENT_KEY = 'flange-recent-v1';
+    const CACHE_META_KEY = 'flange-sw-meta-v1';
+    const MAX_RECENT_ITEMS = 5;
+
+    function storageGet(key, fallback = null) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (_) {
+        return fallback;
+      }
+    }
+
+    function storageSet(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (_) {}
+    }
+
+    function storageRemove(key) {
+      try {
+        localStorage.removeItem(key);
+      } catch (_) {}
+    }
+
+    function formatCacheTime(ts) {
+      if (!ts) return '';
+      try {
+        return new Date(ts).toLocaleString([], {
+          month: 'short',
+          day: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+      } catch (_) {
+        return '';
+      }
+    }
+
+    function saveAppState() {
+      if (!currentSize || !currentClass) return;
+      storageSet(CACHE_STATE_KEY, {
+        size: currentSize,
+        cls: currentClass,
+        step: currentStep,
+        savedAt: Date.now()
+      });
+    }
+
+    function loadAppState() {
+      const saved = storageGet(CACHE_STATE_KEY);
+      if (!saved || typeof saved !== 'object') return null;
+      if (!flangeData[saved.size] || !flangeData[saved.size][saved.cls]) return null;
+      return saved;
+    }
+
+    function recordRecent(size, cls) {
+      if (!flangeData[size] || !flangeData[size][cls]) return;
+      const existing = storageGet(CACHE_RECENT_KEY, []);
+      const valid = Array.isArray(existing)
+        ? existing.filter(item => item && flangeData[item.size]?.[item.cls])
+        : [];
+      const deduped = valid.filter(item => !(item.size === size && item.cls === cls));
+      const updated = [{ size, cls }, ...deduped].slice(0, MAX_RECENT_ITEMS);
+      storageSet(CACHE_RECENT_KEY, updated);
+      renderRecentChips(updated);
+    }
+
+    function renderRecentChips(items) {
+      const list = Array.isArray(items)
+        ? items
+        : storageGet(CACHE_RECENT_KEY, []).filter(item => item && flangeData[item.size]?.[item.cls]);
+
+      if (!recentWrap || !recentChips) return;
+      if (!list.length) {
+        recentWrap.hidden = true;
+        recentChips.innerHTML = '';
+        return;
+      }
+
+      recentWrap.hidden = false;
+      recentChips.innerHTML = '';
+      list.forEach(({ size, cls }) => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        const isActive = size === currentSize && cls === currentClass;
+        chip.className = 'recent-chip' + (isActive ? ' active' : '');
+        chip.textContent = `${size} ${cls}#`;
+        chip.setAttribute('aria-pressed', String(isActive));
+        chip.title = `Jump to ${size} ${cls}#`;
+        chip.addEventListener('click', () => {
+          currentSize = size;
+          sizeSelect.value = size;
+          populateClasses(size, cls);
+          renderAll(false);
+        });
+        recentChips.appendChild(chip);
+      });
+    }
 
     const sizeSelect = document.getElementById('size-select');
     const classPills = document.getElementById('class-pills');
+    const recentWrap = document.getElementById('recent-wrap');
+    const recentChips = document.getElementById('recent-chips');
     const specsContainer = document.getElementById('specs-container');
     const svgStage = document.getElementById('svg-stage');
     const patternMeta = document.getElementById('pattern-meta');
@@ -1721,6 +2015,12 @@
     const playIcon = document.getElementById('play-icon');
     const themeToggle = document.getElementById('theme-toggle');
     const themeLabel = document.getElementById('theme-label');
+    const cacheDot = document.getElementById('cache-dot');
+    const cacheTitle = document.getElementById('cache-title');
+    const cacheSubtitle = document.getElementById('cache-subtitle');
+    const btnCacheReload = document.getElementById('btn-cache-reload');
+    const btnCacheUpdate = document.getElementById('btn-cache-update');
+    const btnCacheClear = document.getElementById('btn-cache-clear');
 
     // Theme toggle
     function setTheme(theme) {
@@ -1754,7 +2054,7 @@
         const preferred = currentClass;
         currentSize = sizeSelect.value;
         populateClasses(currentSize, preferred);
-        renderAll();
+        renderAll(false);
       });
 
       btnPrev.addEventListener('click', () => {
@@ -1787,11 +2087,24 @@
         }
       });
 
-      // Default to first size & class
-      currentSize = sizes[0];
-      sizeSelect.value = currentSize;
-      populateClasses(currentSize, '150');
-      renderAll();
+      // Restore cached flange selection & step if available
+      const savedState = loadAppState();
+      if (savedState) {
+        currentSize = savedState.size;
+        sizeSelect.value = currentSize;
+        populateClasses(currentSize, savedState.cls);
+        const maxBolts = flangeData[currentSize][currentClass].studs;
+        const savedStep = Number(savedState.step);
+        currentStep = Number.isInteger(savedStep) && savedStep >= 0 && savedStep <= maxBolts
+          ? savedStep
+          : 0;
+        renderAll(true);
+      } else {
+        currentSize = sizes[0];
+        sizeSelect.value = currentSize;
+        populateClasses(currentSize, '150');
+        renderAll(false);
+      }
     }
 
     function populateClasses(size, preferredClass) {
@@ -1824,7 +2137,7 @@
           pill.addEventListener('click', () => {
             currentClass = cls;
             syncPills();
-            renderAll();
+            renderAll(false);
           });
         }
         classPills.appendChild(pill);
@@ -1839,7 +2152,7 @@
       });
     }
 
-    function renderAll() {
+    function renderAll(preserveStep = false) {
       stopPlay();
       const spec = flangeData[currentSize]?.[currentClass];
       if (!spec) return;
@@ -1895,13 +2208,15 @@
         </div>
       `;
 
+      recordRecent(currentSize, currentClass);
+
       // Render torque pattern if bolt count changed
       if (currentBolts !== spec.studs) {
         currentBolts = spec.studs;
-        currentStep = 0;
+        if (!preserveStep) currentStep = 0;
         buildTorqueDiagram(currentBolts);
       } else {
-        currentStep = 0;
+        if (!preserveStep) currentStep = 0;
         updatePatternState();
       }
     }
@@ -2083,6 +2398,7 @@
       stepIndicator.textContent = `Step ${currentStep} / ${currentBolts}`;
       btnPrev.disabled = currentStep <= 0;
       btnNext.disabled = currentStep >= currentBolts;
+      saveAppState();
     }
 
     function startPlay() {
@@ -2127,9 +2443,230 @@
       });
     }
 
+    function setCacheUI(mode, title, subtitle) {
+      if (!cacheDot || !cacheTitle || !cacheSubtitle) return;
+      cacheDot.className = 'cache-dot ' + mode;
+      cacheTitle.textContent = title;
+      cacheSubtitle.textContent = subtitle;
+    }
+
+    function sendWorkerMessage(worker, message) {
+      return new Promise((resolve) => {
+        if (!worker) return resolve(null);
+        const channel = new MessageChannel();
+        const timeout = setTimeout(() => resolve(null), 6000);
+        channel.port1.onmessage = (event) => {
+          clearTimeout(timeout);
+          resolve(event.data || null);
+        };
+        worker.postMessage(message, [channel.port2]);
+      });
+    }
+
+    function renderCacheStatus() {
+      if (!navigator.onLine) {
+        const savedText = swMeta?.updatedAt ? ` · Cached ${formatCacheTime(swMeta.updatedAt)}` : '';
+        setCacheUI(
+          'offline',
+          'Offline Mode',
+          swRegistration
+            ? `Running from offline cache${savedText}`
+            : 'No internet connection · local selections preserved'
+        );
+        return;
+      }
+
+      if (waitingWorker) {
+        setCacheUI('offline', 'Update Available', 'A newer cached version is ready to load');
+        if (btnCacheReload) btnCacheReload.hidden = false;
+        return;
+      }
+
+      if (swRegistration?.active) {
+        const timeStr = swMeta?.updatedAt ? ` · Updated ${formatCacheTime(swMeta.updatedAt)}` : '';
+        const verStr = swMeta?.version ? ` (${swMeta.version})` : '';
+        setCacheUI(
+          'ready',
+          `Offline Ready${verStr}`,
+          `App & icon cached for offline use${timeStr}`
+        );
+        if (btnCacheReload) btnCacheReload.hidden = true;
+        return;
+      }
+
+      setCacheUI(
+        'local',
+        'Local Cache Active',
+        'Last flange, step & recent list saved on this device · Add sw.js for full offline loading'
+      );
+      if (btnCacheReload) btnCacheReload.hidden = true;
+    }
+
+    async function registerServiceWorker() {
+      if (!('serviceWorker' in navigator)) return false;
+      const isSecureOrigin =
+        window.location.protocol === 'https:' ||
+        window.location.hostname === 'localhost' ||
+        window.location.hostname === '127.0.0.1';
+      if (!isSecureOrigin) return false;
+
+      try {
+        const reg = await navigator.serviceWorker.register('./sw.js', { scope: './' });
+        swRegistration = reg;
+
+        if (reg.waiting && navigator.serviceWorker.controller) {
+          waitingWorker = reg.waiting;
+        }
+
+        reg.addEventListener('updatefound', () => {
+          const nextWorker = reg.installing;
+          if (!nextWorker) return;
+          nextWorker.addEventListener('statechange', () => {
+            if (nextWorker.state === 'installed' && navigator.serviceWorker.controller) {
+              waitingWorker = nextWorker;
+              renderCacheStatus();
+            }
+            if (nextWorker.state === 'activated') {
+              renderCacheStatus();
+            }
+          });
+        });
+
+        const activeWorker = reg.active || reg.waiting || reg.installing;
+        if (activeWorker) {
+          const status = await sendWorkerMessage(activeWorker, { type: 'CACHE_STATUS' });
+          if (status) {
+            swMeta = {
+              ...(swMeta || {}),
+              version: status.version,
+              cached: status.cached,
+              updatedAt: swMeta?.updatedAt || Date.now()
+            };
+            storageSet(CACHE_META_KEY, swMeta);
+          }
+        }
+
+        if (!reg.active && navigator.serviceWorker.ready) {
+          const readyReg = await Promise.race([
+            navigator.serviceWorker.ready,
+            new Promise((resolve) => setTimeout(() => resolve(null), 5000))
+          ]);
+          if (readyReg?.active) {
+            swRegistration = readyReg;
+            const status = await sendWorkerMessage(readyReg.active, { type: 'CACHE_STATUS' });
+            if (status) {
+              swMeta = {
+                version: status.version,
+                cached: status.cached,
+                updatedAt: swMeta?.updatedAt || Date.now()
+              };
+              storageSet(CACHE_META_KEY, swMeta);
+            }
+          }
+        }
+
+        renderCacheStatus();
+        return true;
+      } catch (_) {
+        swRegistration = null;
+        renderCacheStatus();
+        return false;
+      }
+    }
+
+    function setupOfflineCache() {
+      swMeta = storageGet(CACHE_META_KEY, null);
+      renderCacheStatus();
+
+      window.addEventListener('online', renderCacheStatus);
+      window.addEventListener('offline', renderCacheStatus);
+
+      let reloading = false;
+      const hadController = 'serviceWorker' in navigator && Boolean(navigator.serviceWorker.controller);
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (!hadController || reloading) return;
+          reloading = true;
+          window.location.reload();
+        });
+      }
+
+      btnCacheReload?.addEventListener('click', () => {
+        if (waitingWorker) {
+          waitingWorker.postMessage({ type: 'SKIP_WAITING' });
+        } else {
+          window.location.reload();
+        }
+      });
+
+      btnCacheUpdate?.addEventListener('click', async () => {
+        if (!btnCacheUpdate) return;
+        btnCacheUpdate.disabled = true;
+        btnCacheUpdate.textContent = 'Caching…';
+        saveAppState();
+
+        try {
+          if (!swRegistration) {
+            await registerServiceWorker();
+          } else {
+            await swRegistration.update().catch(() => {});
+          }
+
+          const worker = swRegistration?.active || navigator.serviceWorker?.controller;
+          if (worker) {
+            const res = await sendWorkerMessage(worker, { type: 'REFRESH_CACHE' });
+            if (res) {
+              swMeta = {
+                version: res.version,
+                cached: res.cached,
+                updatedAt: res.updatedAt || Date.now()
+              };
+              storageSet(CACHE_META_KEY, swMeta);
+            }
+          }
+          renderCacheStatus();
+        } finally {
+          btnCacheUpdate.disabled = false;
+          btnCacheUpdate.textContent = 'Update Cache';
+        }
+      });
+
+      btnCacheClear?.addEventListener('click', async () => {
+        if (!btnCacheClear) return;
+        btnCacheClear.disabled = true;
+
+        try {
+          if ('caches' in window) {
+            const keys = await caches.keys();
+            await Promise.all(
+              keys
+                .filter((key) => key.startsWith('flange-guide-'))
+                .map((key) => caches.delete(key))
+            );
+          }
+
+          storageRemove(CACHE_STATE_KEY);
+          storageRemove(CACHE_RECENT_KEY);
+          storageRemove(CACHE_META_KEY);
+          swMeta = null;
+          renderRecentChips([]);
+          setCacheUI(
+            'local',
+            'Cache Cleared',
+            'Offline files & saved selections cleared · Tap Update Cache to re-cache'
+          );
+        } finally {
+          btnCacheClear.disabled = false;
+        }
+      });
+
+      registerServiceWorker();
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       init();
       setupAndroidBanner();
+      setupOfflineCache();
     });
   </script>
 </body>
