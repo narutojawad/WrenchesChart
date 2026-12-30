@@ -987,6 +987,63 @@
       display: flex;
     }
 
+    /* iOS Add to Home Screen Popup */
+    .ios-prompt {
+      position: fixed;
+      left: 14px;
+      right: 14px;
+      bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+      max-width: 460px;
+      margin: 0 auto;
+      display: none;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 14px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      box-shadow: 0 18px 42px -10px rgba(0, 0, 0, 0.6);
+      z-index: 950;
+      animation: modalIn 0.22s ease-out;
+    }
+
+    .ios-prompt.visible {
+      display: flex;
+    }
+
+    .ios-prompt-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px -2px var(--accent-glow);
+    }
+
+    .ios-prompt-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ios-prompt-body strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .ios-prompt-body p {
+      font-size: 0.77rem;
+      line-height: 1.38;
+      color: var(--text-secondary);
+    }
+
+    .ios-share-icon {
+      display: inline-block;
+      vertical-align: -3px;
+      color: var(--accent);
+      margin: 0 2px;
+    }
+
     .android-banner-info {
       display: flex;
       align-items: center;
@@ -1448,6 +1505,16 @@
         Pipefitters Flange Bolt up and Wrench Size Guide.
       </div>
     </footer>
+  </div>
+
+  <!-- iOS Add to Home Screen Popup -->
+  <div class="ios-prompt" id="ios-prompt" role="dialog" aria-label="Add to Home Screen">
+    <img class="ios-prompt-icon" src="icon-180.png" alt="Flange Bolt Guide icon">
+    <div class="ios-prompt-body">
+      <strong id="ios-title">Add to Home Screen</strong>
+      <p id="ios-sub">Tap <svg class="ios-share-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg> then <strong>Add to Home Screen</strong> for quick offline access.</p>
+    </div>
+    <button class="android-dismiss-btn" id="ios-dismiss" type="button" aria-label="Dismiss">&times;</button>
   </div>
 
   <!-- Interactive Demo Modal -->
@@ -2393,6 +2460,8 @@
         androidTitle: 'Get the Android App',
         androidSub: 'Works completely offline on your phone',
         androidDl: 'Download APK',
+        iosTitle: 'Add to Home Screen',
+        iosSub: 'Tap <svg class="ios-share-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg> then <strong>Add to Home Screen</strong> for quick offline access.',
         lblSize: 'Flange Size (NPS)',
         lblClass: 'Pressure Class',
         rfFlange: (sz, cls) => `${sz} ${cls}# RF Flange`,
@@ -2474,6 +2543,8 @@
         androidTitle: 'احصل على تطبيق أندرويد',
         androidSub: 'يعمل بدون إنترنت بالكامل على هاتفك',
         androidDl: 'تحميل APK',
+        iosTitle: 'أضف إلى الشاشة الرئيسية',
+        iosSub: 'اضغط على <svg class="ios-share-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg> ثم <strong>إضافة إلى الشاشة الرئيسية</strong> للوصول السريع بدون إنترنت.',
         lblSize: 'مقاس الفلانجة (NPS)',
         lblClass: 'فئة الضغط',
         rfFlange: (sz, cls) => `فلانجة RF <bdi dir="ltr">${sz}</bdi> فئة <bdi dir="ltr">${cls}#</bdi>`,
@@ -2735,6 +2806,10 @@
       document.getElementById('android-title').textContent = L.androidTitle;
       document.getElementById('android-sub').textContent = L.androidSub;
       document.getElementById('android-dl-text').textContent = L.androidDl;
+      const iosTitleEl = document.getElementById('ios-title');
+      const iosSubEl = document.getElementById('ios-sub');
+      if (iosTitleEl) iosTitleEl.textContent = L.iosTitle;
+      if (iosSubEl) iosSubEl.innerHTML = L.iosSub;
       document.getElementById('lbl-size').textContent = L.lblSize;
       document.getElementById('lbl-class').textContent = L.lblClass;
       document.getElementById('pattern-heading').textContent = L.patternHeading;
@@ -3662,9 +3737,29 @@
       registerServiceWorker();
     }
 
+    function setupIOSPrompt() {
+      const ua = navigator.userAgent || '';
+      const isIOS = /iPhone|iPad|iPod/i.test(ua) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const isStandalone = window.navigator.standalone === true ||
+        window.matchMedia?.('(display-mode: standalone)').matches;
+      const promptEl = document.getElementById('ios-prompt');
+      const dismissBtn = document.getElementById('ios-dismiss');
+      if (!promptEl || !isIOS || isStandalone) return;
+      try {
+        if (localStorage.getItem('flange-ios-dismissed') === '1') return;
+      } catch (_) {}
+      promptEl.classList.add('visible');
+      dismissBtn?.addEventListener('click', () => {
+        promptEl.classList.remove('visible');
+        try { localStorage.setItem('flange-ios-dismissed', '1'); } catch (_) {}
+      });
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       init();
       setupAndroidBanner();
+      setupIOSPrompt();
       setupDemoModal();
       setupOfflineCache();
       let savedLang = 'en';
