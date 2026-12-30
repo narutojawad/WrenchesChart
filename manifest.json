@@ -1,0 +1,19 @@
+{
+  "name": "Flange Bolt & Wrench Size Guide",
+  "short_name": "Wrench Guide",
+  "description": "Offline-ready RF flange specifications and interactive bolt torque pattern guide.",
+  "start_url": "./Wrench.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b1120",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "Icon.jpg",
+      "sizes": "5120x5120",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
