@@ -97,6 +97,11 @@
       display: flex;
       align-items: center;
       gap: 14px;
+      min-width: 0;
+    }
+
+    .brand > div {
+      min-width: 0;
     }
 
     .brand-icon {
@@ -150,6 +155,32 @@
       border-color: var(--border-strong);
       color: var(--text);
       background: var(--surface-2);
+    }
+
+    @media (max-width: 600px) {
+      .header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+
+      .brand h1 {
+        font-size: 1.15rem;
+      }
+
+      .brand p {
+        font-size: 0.8rem;
+      }
+
+      .header-actions {
+        width: 100%;
+      }
+
+      .header-actions .theme-btn {
+        flex: 1;
+        justify-content: center;
+      }
     }
 
     /* Main Grid */
