@@ -1,8 +1,11 @@
-const CACHE_VERSION = 'v2';
+const CACHE_VERSION = 'v3';
 const CACHE_NAME = `flange-guide-${CACHE_VERSION}`;
 const PRECACHE_URLS = [
   './Wrench.html',
-  './Icon.jpg',
+  './icon.svg',
+  './icon-180.png',
+  './icon-192.png',
+  './icon-512.png',
   './manifest.json'
 ];
 
