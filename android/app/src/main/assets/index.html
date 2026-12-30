@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Flange Bolt &amp; Wrench Size Guide</title>
+  <link rel="apple-touch-icon" href="Icon.jpg">
   <meta name="theme-color" content="#0f172a">
   <style>
     :root {
@@ -121,6 +122,13 @@
       color: var(--text-secondary);
     }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
     .theme-btn {
       display: inline-flex;
       align-items: center;
@@ -191,6 +199,8 @@
     .select-wrap select {
       width: 100%;
       appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
       background: var(--surface-2);
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm);
@@ -556,11 +566,489 @@
       box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35);
     }
 
+    /* Why Pattern Matters Info Section */
+    .pattern-warning {
+      margin-top: 14px;
+      background: var(--amber-soft);
+      border: 1px solid rgba(245, 158, 11, 0.32);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .pattern-warning summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      cursor: pointer;
+      user-select: none;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--amber);
+      transition: background-color 0.16s ease;
+    }
+
+    .pattern-warning summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .pattern-warning summary:hover {
+      background: rgba(245, 158, 11, 0.08);
+    }
+
+    .warning-summary-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .warning-chevron {
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .pattern-warning[open] .warning-chevron {
+      transform: rotate(180deg);
+    }
+
+    .warning-body {
+      padding: 0 14px 14px;
+      border-top: 1px solid rgba(245, 158, 11, 0.2);
+    }
+
+    .warning-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 12px;
+    }
+
+    .warning-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 0.81rem;
+      line-height: 1.42;
+      color: var(--text-secondary);
+    }
+
+    .warning-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--amber);
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+
+    .warning-item strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .warning-tip {
+      margin-top: 12px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.77rem;
+      line-height: 1.4;
+      color: var(--text-secondary);
+    }
+
+    .warning-tip strong {
+      color: var(--emerald);
+    }
+
+    /* Clickable Warning Items */
+    .warning-item-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(245, 158, 11, 0.2);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 0.81rem;
+      line-height: 1.42;
+      cursor: pointer;
+      transition: border-color 0.16s ease, transform 0.14s ease, background-color 0.16s ease;
+    }
+
+    .warning-item-btn:hover {
+      border-color: var(--amber);
+      background: var(--surface-2);
+      transform: translateY(-1px);
+    }
+
+    .warning-item-btn strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .warning-item-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .demo-pill {
+      align-self: center;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--amber);
+      font-size: 0.7rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Demo Modal */
+    .demo-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.76);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 1000;
+    }
+
+    .demo-modal-backdrop.open {
+      display: flex;
+    }
+
+    .demo-modal {
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      box-shadow: 0 32px 64px -16px rgba(0, 0, 0, 0.65);
+      padding: 22px;
+      animation: modalIn 0.18s ease-out;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .demo-modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .demo-modal-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .demo-modal-sub {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .demo-close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text-secondary);
+      font-size: 1.2rem;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .demo-close-btn:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .demo-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .demo-tab {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text-secondary);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .demo-tab:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .demo-tab.active {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #0f172a;
+    }
+
+    .demo-compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 560px) {
+      .demo-compare-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .demo-panel {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .demo-panel.wrong {
+      border-color: rgba(239, 68, 68, 0.38);
+    }
+
+    .demo-panel.right {
+      border-color: rgba(16, 185, 129, 0.38);
+    }
+
+    .demo-panel-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+
+    .demo-panel.wrong .demo-panel-label { color: #ef4444; }
+    .demo-panel.right .demo-panel-label { color: var(--emerald); }
+
+    .demo-panel svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 9px;
+      background: var(--bg);
+    }
+
+    .demo-caption {
+      margin-top: 8px;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      line-height: 1.38;
+    }
+
+    .demo-summary-box {
+      padding: 11px 13px;
+      border-radius: 11px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      font-size: 0.8rem;
+      line-height: 1.45;
+      color: var(--text-secondary);
+    }
+
+    .demo-summary-box strong {
+      color: var(--text);
+    }
+
+    @keyframes leakFlow {
+      0% { transform: translateX(0); opacity: 0.2; }
+      50% { opacity: 1; }
+      100% { transform: translateX(18px); opacity: 0; }
+    }
+
+    @keyframes leakFlowLeft {
+      0% { transform: translateX(0); opacity: 0.2; }
+      50% { opacity: 1; }
+      100% { transform: translateX(-18px); opacity: 0; }
+    }
+
+    .anim-leak-r { animation: leakFlow 1.2s ease-in-out infinite; }
+    .anim-leak-l { animation: leakFlowLeft 1.2s ease-in-out infinite; }
+
+    @keyframes stressPulse {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+
+    .anim-pulse { animation: stressPulse 1.4s ease-in-out infinite; }
+
     .footer {
       margin-top: 26px;
       text-align: center;
       font-size: 0.76rem;
       color: var(--text-muted);
+    }
+
+    .footer-refs {
+      margin-top: 10px;
+      font-size: 0.68rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+      opacity: 0.8;
+      max-width: 720px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .footer-refs strong {
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    /* Android App Download Banner (shown only on Android browsers) */
+    .android-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(59, 130, 246, 0.12));
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .android-banner.visible {
+      display: flex;
+    }
+
+    .android-banner-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .android-banner-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .android-banner-text strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .android-banner-text span {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    .android-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .android-dl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: var(--emerald);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: opacity 0.16s ease;
+    }
+
+    .android-dl-btn:hover {
+      opacity: 0.9;
+    }
+
+    .android-dismiss-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    [dir="rtl"] .select-wrap select {
+      padding: 13px 16px 13px 40px;
+    }
+
+    [dir="rtl"] .select-chevron {
+      right: auto;
+      left: 13px;
+    }
+
+    [dir="rtl"] .warning-item-btn {
+      text-align: right;
+    }
+
+    [dir="rtl"] .demo-modal-header {
+      text-align: right;
+    }
+
+    [dir="rtl"] .spec-value,
+    [dir="rtl"] .seq-raw,
+    [dir="rtl"] .svg-stage,
+    [dir="rtl"] .demo-panel svg,
+    [dir="rtl"] .class-pills,
+    [dir="rtl"] .seq-chips,
+    [dir="rtl"] .select-wrap select {
+      direction: ltr;
+    }
+
+    [dir="rtl"] .select-wrap select {
+      text-align: right;
     }
 
     @keyframes pulseRing {
@@ -585,33 +1073,70 @@
           </svg>
         </div>
         <div>
-          <h1>Flange Bolt &amp; Wrench Size Guide</h1>
-          <p>RF Flange specifications &amp; interactive torque pattern</p>
+          <h1 id="hdr-title">Flange Bolt &amp; Wrench Size Guide</h1>
+          <p id="hdr-sub">RF Flange specifications &amp; interactive torque pattern</p>
         </div>
       </div>
 
-      <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">
-        <svg id="theme-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="5"/>
-          <line x1="12" y1="1" x2="12" y2="3"/>
-          <line x1="12" y1="21" x2="12" y2="23"/>
-          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-          <line x1="1" y1="12" x2="3" y2="12"/>
-          <line x1="21" y1="12" x2="23" y2="12"/>
-          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-        </svg>
-        <span id="theme-label">Light</span>
-      </button>
+      <div class="header-actions">
+        <button class="theme-btn" id="lang-toggle" type="button" aria-label="Switch language">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="2" y1="12" x2="22" y2="12"/>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+          <span id="lang-label">عربي</span>
+        </button>
+
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">
+          <svg id="theme-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          <span id="theme-label">Light</span>
+        </button>
+      </div>
     </header>
+
+    <div class="android-banner" id="android-banner" role="region" aria-label="Android app download">
+      <div class="android-banner-info">
+        <div class="android-banner-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+            <line x1="12" y1="18" x2="12.01" y2="18"/>
+          </svg>
+        </div>
+        <div class="android-banner-text">
+          <strong id="android-title">Get the Android App</strong>
+          <span id="android-sub">Works completely offline on your phone</span>
+        </div>
+      </div>
+      <div class="android-banner-actions">
+        <a class="android-dl-btn" href="FlangeBoltGuide.apk" download="FlangeBoltGuide.apk">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span id="android-dl-text">Download APK</span>
+        </a>
+        <button class="android-dismiss-btn" id="android-dismiss" type="button" aria-label="Dismiss download banner">&times;</button>
+      </div>
+    </div>
 
     <main class="layout">
       <!-- Left: Selector & Specs -->
       <section class="card" aria-label="Flange selector and specifications">
         <div class="controls-stack">
           <div class="field">
-            <label for="size-select">Flange Size (NPS)</label>
+            <label for="size-select" id="lbl-size">Flange Size (NPS)</label>
             <div class="select-wrap">
               <select id="size-select"></select>
               <svg class="select-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -621,7 +1146,7 @@
           </div>
 
           <div class="field">
-            <label>Pressure Class</label>
+            <label id="lbl-class">Pressure Class</label>
             <div class="class-pills" id="class-pills" role="group" aria-label="Pressure Class"></div>
           </div>
         </div>
@@ -633,7 +1158,7 @@
       <section class="card" aria-label="Torque pattern diagram">
         <div class="pattern-header">
           <div>
-            <h2>Torque Pattern</h2>
+            <h2 id="pattern-heading">Torque Pattern</h2>
             <p class="pattern-meta" id="pattern-meta">Select a flange to view pattern</p>
           </div>
           <span class="badge" id="bolt-count-badge">— Bolt</span>
@@ -644,14 +1169,14 @@
         <div class="controls-bar">
           <button class="btn" id="btn-prev" type="button" title="Previous bolt">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-            Prev
+            <span id="btn-prev-label">Prev</span>
           </button>
           <button class="btn btn-primary" id="btn-play" type="button">
             <svg id="play-icon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
             <span id="play-label">Play</span>
           </button>
           <button class="btn" id="btn-next" type="button" title="Next bolt">
-            Next
+            <span id="btn-next-label">Next</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
           </button>
           <button class="btn" id="btn-reset" type="button" title="Reset sequence">Reset</button>
@@ -660,20 +1185,63 @@
 
         <div class="seq-box">
           <div class="seq-title">
-            <span>Tightening Order (Click to Jump)</span>
+            <span id="seq-heading">Tightening Order (Click to Jump)</span>
           </div>
           <div class="seq-chips" id="seq-chips"></div>
           <div style="margin-top:10px;padding-top:9px;border-top:1px solid var(--border);font-size:0.75rem;color:var(--text-secondary);word-break:break-word;">
-            <strong style="color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;margin-right:6px;">Clockwise Order:</strong>
-            <span id="seq-raw-label" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;"></span>
+            <strong id="seq-cw-label" style="color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;margin-inline-end:6px;">Clockwise Order:</strong>
+            <span id="seq-raw-label" class="seq-raw" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;"></span>
           </div>
         </div>
+
+        <details class="pattern-warning">
+          <summary>
+            <span class="warning-summary-left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                <line x1="12" y1="9" x2="12" y2="13"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+              <span id="warning-title">Why Following the Pattern Matters</span>
+            </span>
+            <svg class="warning-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </summary>
+          <div class="warning-body">
+            <ul class="warning-list" id="warning-list"></ul>
+            <div class="warning-tip" id="warning-tip"></div>
+          </div>
+        </details>
       </section>
     </main>
 
     <footer class="footer">
-      Tool Created by Jawad Al-Saeed
+      <span id="footer-credit">Tool Created by Jawad Al-Saeed</span>
+      <div class="footer-refs" id="footer-refs">
+        <strong>References:</strong>
+        ASME PCC-1 (Guidelines for Pressure Boundary Bolted Flange Joint Assembly) &bull;
+        ASME B16.5 (Pipe Flanges &amp; Flanged Fittings, NPS 1/2"&ndash;24") &bull;
+        ASME B16.47 (Large Diameter Steel Flanges, NPS 26"&ndash;60") &bull;
+        Pipefitters Flange Bolt up and Wrench Size Guide.
+      </div>
     </footer>
+  </div>
+
+  <!-- Interactive Demo Modal -->
+  <div class="demo-modal-backdrop" id="demo-modal" role="dialog" aria-modal="true" aria-labelledby="demo-modal-title">
+    <div class="demo-modal">
+      <div class="demo-modal-header">
+        <div>
+          <h3 class="demo-modal-title" id="demo-modal-title">Demo</h3>
+          <p class="demo-modal-sub" id="demo-modal-sub">Comparing inaccurate tightening vs proper cross-pattern</p>
+        </div>
+        <button class="demo-close-btn" id="demo-close" type="button" aria-label="Close demonstration">&times;</button>
+      </div>
+      <div class="demo-tabs" id="demo-tabs"></div>
+      <div class="demo-compare-grid" id="demo-compare-grid"></div>
+      <div class="demo-summary-box" id="demo-summary-box"></div>
+    </div>
   </div>
 
   <script>
@@ -1590,6 +2158,173 @@
     let currentBolts = 0;
     let currentStep = 0; // 0 = show overview (all bolts numbered), 1..N = active tightening step
     let playTimer = null;
+    let currentLang = 'en';
+    let activeDemoKey = null;
+
+    const I18N = {
+      en: {
+        langToggle: 'عربي',
+        hdrTitle: 'Flange Bolt & Wrench Size Guide',
+        hdrSub: 'RF Flange specifications & interactive torque pattern',
+        themeLight: 'Light',
+        themeDark: 'Dark',
+        androidTitle: 'Get the Android App',
+        androidSub: 'Works completely offline on your phone',
+        androidDl: 'Download APK',
+        lblSize: 'Flange Size (NPS)',
+        lblClass: 'Pressure Class',
+        rfFlange: (sz, cls) => `${sz} ${cls}# RF Flange`,
+        studsBadge: n => `${n} Studs`,
+        wrench: 'Size of Wrench',
+        numStuds: 'Number of Studs',
+        diamStuds: 'Diameter of Studs',
+        lenStuds: 'Length of Studs',
+        torque: 'Recommended Torque',
+        patternHeading: 'Torque Pattern',
+        patternMeta: n => `Tightening sequence for ${n}-stud flange`,
+        boltBadge: n => `${n} Bolt`,
+        prev: 'Prev',
+        next: 'Next',
+        play: 'Play',
+        pause: 'Pause',
+        reset: 'Reset',
+        step: (a, b) => `Step ${a} / ${b}`,
+        seqHeading: 'Tightening Order (Click to Jump)',
+        seqCw: 'Clockwise Order:',
+        centerSubOverview: 'BOLT PATTERN',
+        centerSubActive: n => `OF ${n} BOLTS`,
+        warningTitle: 'Why Following the Pattern Matters',
+        demoPill: 'Demo →',
+        warningTip: '<strong>Best Practice:</strong> Tighten in progressive cross-pattern passes (roughly <strong>30% → 60% → 100%</strong> of target torque), then finish with one rotational check pass at 100% to equalize load.',
+        wrongLabel: '✕ Inaccurate / Wrong',
+        rightLabel: '✓ Proper Cross-Pattern',
+        footerCredit: 'Tool Created by Jawad Al-Saeed',
+        footerRefs: '<strong>References:</strong> ASME PCC-1 (Guidelines for Pressure Boundary Bolted Flange Joint Assembly) &bull; ASME B16.5 (Pipe Flanges &amp; Flanged Fittings, NPS 1/2"&ndash;24") &bull; ASME B16.47 (Large Diameter Steel Flanges, NPS 26"&ndash;60") &bull; Pipefitters Flange Bolt up and Wrench Size Guide.',
+        pillAvailable: (sz, cls) => `Select ${sz} ${cls}#`,
+        pillUnavailable: (sz, cls) => `Class ${cls}# is not available for ${sz}`,
+        warnings: [
+          { key: 'leaks', title: 'Flange Leaks:', body: 'Tightening bolts in a circle pushes the gasket to one side instead of compressing it evenly, leaving leak paths under pressure or heat cycles.' },
+          { key: 'warping', title: 'Flange Warping &amp; Cocking:', body: 'Uneven loads bend the flange faces out of parallel, preventing a proper seal even if you reach full torque later.' },
+          { key: 'crushing', title: 'Gasket Crushing or Blowout:', body: 'High load on one side while the opposite side is loose can pinch, extrude, or permanently damage the gasket.' },
+          { key: 'crosstalk', title: 'Uneven Bolt Tension (Cross-Talk):', body: 'Going to 100% in one pass lets later bolts relax the clamping force on earlier bolts, causing loose studs or over-stressed fasteners.' }
+        ],
+        demos: {
+          leaks: {
+            tab: 'Flange Leaks',
+            title: 'Flange Leaks — Side-View Comparison',
+            sub: 'How sequential tightening leaves a leak path under pressure',
+            wrongCaption: 'Tightening the left side first tilts the flange and leaves a gap on the right where fluid or gas escapes.',
+            rightCaption: 'Cross-pattern tightening compresses the gasket evenly all the way around for a tight, uniform seal.',
+            summary: '<strong>Takeaway:</strong> Even a tiny uneven gap allows pressure or temperature cycles to start a leak that often cannot be fixed simply by tightening more later.'
+          },
+          warping: {
+            tab: 'Warping',
+            title: 'Flange Warping & Cocking',
+            sub: 'How lopsided clamping force bends flange faces out of parallel',
+            wrongCaption: 'Heavy force on one edge bends (cocks) the flange face out of square, creating uneven seating that stays distorted.',
+            rightCaption: 'Balanced opposing loads keep both flange faces flat, square, and strictly parallel during tightening.',
+            summary: '<strong>Takeaway:</strong> Once a flange is cocked out of parallel, gaskets cannot recover uniform crush across the full sealing face.'
+          },
+          crushing: {
+            tab: 'Gasket Damage',
+            title: 'Gasket Crushing or Blowout',
+            sub: 'Zoomed cross-section showing gasket deformation',
+            wrongCaption: 'Excess pressure on one side pinches and extrudes the gasket outward, risking tearing or blowout under pressure.',
+            rightCaption: 'Uniform vertical load keeps the gasket centered, evenly thick, and within its design compression limit.',
+            summary: '<strong>Takeaway:</strong> Crushed or extruded gaskets must be replaced — they permanently lose elasticity and cannot reseal reliably.'
+          },
+          crosstalk: {
+            tab: 'Cross-Talk',
+            title: 'Uneven Bolt Tension (Cross-Talk)',
+            sub: 'Actual clamping load remaining on each bolt after 1 pass vs 3 cross passes',
+            wrongCaption: 'Tightening 1→2→3→4 directly to 100% causes later bolts to compress the gasket and relax earlier bolts.',
+            rightCaption: 'Progressive cross-pattern passes (30% → 60% → 100%) plus a final check pass equalize tension across every stud.',
+            summary: '<strong>Takeaway:</strong> Always make a final rotational check pass at 100% target torque — you will often feel early bolts turn slightly again as load equalizes.'
+          }
+        }
+      },
+      ar: {
+        langToggle: 'EN',
+        hdrTitle: 'دليل مقاسات مسامير ومفاتيح الفلانجات',
+        hdrSub: 'مواصفات فلانجات RF ونمط عزم الشد التفاعلي',
+        themeLight: 'فاتح',
+        themeDark: 'داكن',
+        androidTitle: 'احصل على تطبيق أندرويد',
+        androidSub: 'يعمل بدون إنترنت بالكامل على هاتفك',
+        androidDl: 'تحميل APK',
+        lblSize: 'مقاس الفلانجة (NPS)',
+        lblClass: 'فئة الضغط',
+        rfFlange: (sz, cls) => `فلانجة RF <bdi dir="ltr">${sz}</bdi> فئة <bdi dir="ltr">${cls}#</bdi>`,
+        studsBadge: n => `${n} مسمار`,
+        wrench: 'مقاس المفتاح',
+        numStuds: 'عدد المسامير',
+        diamStuds: 'قطر المسامير',
+        lenStuds: 'طول المسامير',
+        torque: 'عزم الشد الموصى به',
+        patternHeading: 'نمط عزم الشد',
+        patternMeta: n => `تسلسل الشد لفلانجة ${n} مسامير`,
+        boltBadge: n => `${n} مسمار`,
+        prev: 'السابق',
+        next: 'التالي',
+        play: 'تشغيل',
+        pause: 'إيقاف',
+        reset: 'إعادة',
+        step: (a, b) => `خطوة ${a} / ${b}`,
+        seqHeading: 'ترتيب الشد (اضغط للانتقال)',
+        seqCw: 'الترتيب مع عقارب الساعة:',
+        centerSubOverview: 'نمط المسامير',
+        centerSubActive: n => `من ${n} مسمار`,
+        warningTitle: 'أهمية اتباع نمط الشد الصحيح',
+        demoPill: '← عرض',
+        warningTip: '<strong>أفضل ممارسة:</strong> قم بالشد على مراحل بنمط متقاطع (تقريباً <strong>30% ← 60% ← 100%</strong> من العزم المطلوب)، ثم اختم بدورة فحص دائرية كاملة عند 100% لموازنة الحمل.',
+        wrongLabel: '✕ طريقة خاطئة / غير دقيقة',
+        rightLabel: '✓ النمط المتقاطع الصحيح',
+        footerCredit: 'تم إنشاء الأداة بواسطة جواد السعيد',
+        footerRefs: '<strong>المراجع:</strong> ASME PCC-1 (إرشادات تجميع وصلات الفلانجات) &bull; ASME B16.5 (الفلانجات من 1/2" إلى 24") &bull; ASME B16.47 (الفلانجات الكبيرة من 26" إلى 60") &bull; دليل Pipefitters لشد الفلانجات ومقاسات المفاتيح.',
+        pillAvailable: (sz, cls) => `اختيار ${sz} فئة ${cls}#`,
+        pillUnavailable: (sz, cls) => `فئة ${cls}# غير متوفرة لمقاس ${sz}`,
+        warnings: [
+          { key: 'leaks', title: 'تسريب الفلانجة:', body: 'شد المسامير بشكل دائري يدفع الجوان إلى جهة واحدة بدلاً من ضغطه بالتساوي، مما يترك مسارات تسريب مع الضغط أو تغيرات الحرارة.' },
+          { key: 'warping', title: 'اعوجاج وميلان الفلانجة:', body: 'الأحمال غير المتوازنة تثني وجوه الفلانجة وتفقدها التوازي، مما يمنع الإحكام الصحيح حتى عند الوصول للعزم الكامل لاحقاً.' },
+          { key: 'crushing', title: 'تلف الجوان أو انفجاره:', body: 'التحميل العالي من جهة بينما الجهة المقابلة مرتخية قد يضغط الجوان بشدة أو يدفعه للخارج ويتلفه نهائياً.' },
+          { key: 'crosstalk', title: 'تفاوت شد المسامير (التداخل):', body: 'الشد إلى 100% في مرحلة واحدة يجعل المسامير اللاحقة ترخي قوة شد المسامير الأولى، فتبقى بعض المسامير مرتخية أو مجهدة.' }
+        ],
+        demos: {
+          leaks: {
+            tab: 'تسريب الفلانجة',
+            title: 'تسريب الفلانجة — مقارنة جانبية',
+            sub: 'كيف يترك الشد الدائري مسار تسريب تحت الضغط',
+            wrongCaption: 'شد الجهة اليسرى أولاً يميل الفلانجة ويترك فجوة في الجهة اليمنى يتسرب منها السائل أو الغاز.',
+            rightCaption: 'الشد بالنمط المتقاطع يضغط الجوان بالتساوي حول كامل المحيط لإحكام موحد بدون تسريب.',
+            summary: '<strong>الخلاصة:</strong> حتى الفجوة الصغيرة غير المتساوية تسمح للضغط أو الحرارة ببدء تسريب قد لا يُحل بمجرد زيادة الشد لاحقاً.'
+          },
+          warping: {
+            tab: 'اعوجاج الفلانجة',
+            title: 'اعوجاج وميلان الفلانجة',
+            sub: 'كيف تحني القوة غير المتوازنة وجوه الفلانجة وتفقدها التوازي',
+            wrongCaption: 'القوة العالية على طرف واحد تثني وجه الفلانجة وتجعله غير متوازٍ، مما يبقي الإحكام غير متجانس.',
+            rightCaption: 'الأحمال المتقابلة المتوازنة تحافظ على وجوه الفلانجة مسطحة ومتوازية تماماً أثناء الشد.',
+            summary: '<strong>الخلاصة:</strong> عند اعوجاج الفلانجة وفقدان التوازي لا يمكن للجوان تحقيق ضغط منتظم على كامل سطح الإحكام.'
+          },
+          crushing: {
+            tab: 'تلف الجوان',
+            title: 'تلف الجوان أو خروجه من مكانه',
+            sub: 'مقطع مكبّر يوضح تشوه الجوان',
+            wrongCaption: 'الضغط الزائد من جهة واحدة يضغط الجوان ويدفعه للخارج، مما يعرضه للتمزق أو الانفجار تحت الضغط.',
+            rightCaption: 'الحمل العمودي المنتظم يبقي الجوان متمركزاً بسماكة متساوية وضمن حدود التصميم.',
+            summary: '<strong>الخلاصة:</strong> يجب استبدال الجوان المسحوق أو المشوه لأنه يفقد مرونته نهائياً ولا يمكنه الإحكام بأمان.'
+          },
+          crosstalk: {
+            tab: 'تداخل الشد',
+            title: 'تفاوت شد المسامير (التداخل)',
+            sub: 'مقارنة قوة الشد المتبقية على كل مسمار بعد مرحلة واحدة مقابل 3 مراحل متقاطعة',
+            wrongCaption: 'الشد بالتتابع 1←2←3←4 مباشرة إلى 100% يجعل المسامير اللاحقة ترخي شد المسامير السابقة.',
+            rightCaption: 'الشد المتدرج بالنمط المتقاطع (30% ← 60% ← 100%) مع دورة فحص نهائية يساوي الشد على جميع المسامير.',
+            summary: '<strong>الخلاصة:</strong> قم دائماً بدورة فحص دائرية أخيرة عند 100% من العزم — ستلاحظ غالباً حركة بسيطة للمسامير الأولى أثناء توازن الحمل.'
+          }
+        }
+      }
+    };
 
     const ALL_CLASSES = ['150', '300', '600', '900', '1500', '2500'];
 
@@ -1609,11 +2344,15 @@
     const playIcon = document.getElementById('play-icon');
     const themeToggle = document.getElementById('theme-toggle');
     const themeLabel = document.getElementById('theme-label');
+    const langToggle = document.getElementById('lang-toggle');
+    const langLabel = document.getElementById('lang-label');
+
+    function t() { return I18N[currentLang]; }
 
     // Theme toggle
     function setTheme(theme) {
       document.documentElement.setAttribute('data-theme', theme);
-      themeLabel.textContent = theme === 'dark' ? 'Light' : 'Dark';
+      themeLabel.textContent = theme === 'dark' ? t().themeLight : t().themeDark;
       try { localStorage.setItem('flange-theme', theme); } catch (_) {}
     }
 
@@ -1626,6 +2365,70 @@
       const saved = localStorage.getItem('flange-theme');
       if (saved === 'light' || saved === 'dark') setTheme(saved);
     } catch (_) {}
+
+    function renderWarnings() {
+      const list = document.getElementById('warning-list');
+      const tip = document.getElementById('warning-tip');
+      if (!list || !tip) return;
+      document.getElementById('warning-title').textContent = t().warningTitle;
+      list.innerHTML = t().warnings.map(w => `
+        <li>
+          <button class="warning-item-btn" type="button" data-demo="${w.key}">
+            <span class="warning-dot" aria-hidden="true"></span>
+            <span class="warning-item-content"><strong>${w.title}</strong> ${w.body}</span>
+            <span class="demo-pill">${t().demoPill}</span>
+          </button>
+        </li>
+      `).join('');
+      tip.innerHTML = t().warningTip;
+      list.querySelectorAll('[data-demo]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (typeof window.__openDemo === 'function') window.__openDemo(btn.dataset.demo);
+        });
+      });
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang === 'ar' ? 'ar' : 'en';
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      try { localStorage.setItem('flange-lang', currentLang); } catch (_) {}
+
+      const L = t();
+      langLabel.textContent = L.langToggle;
+      document.getElementById('hdr-title').textContent = L.hdrTitle;
+      document.getElementById('hdr-sub').textContent = L.hdrSub;
+      document.getElementById('android-title').textContent = L.androidTitle;
+      document.getElementById('android-sub').textContent = L.androidSub;
+      document.getElementById('android-dl-text').textContent = L.androidDl;
+      document.getElementById('lbl-size').textContent = L.lblSize;
+      document.getElementById('lbl-class').textContent = L.lblClass;
+      document.getElementById('pattern-heading').textContent = L.patternHeading;
+      document.getElementById('btn-prev-label').textContent = L.prev;
+      document.getElementById('btn-next-label').textContent = L.next;
+      btnReset.textContent = L.reset;
+      document.getElementById('seq-heading').textContent = L.seqHeading;
+      document.getElementById('seq-cw-label').textContent = L.seqCw;
+      document.getElementById('footer-credit').textContent = L.footerCredit;
+      document.getElementById('footer-refs').innerHTML = L.footerRefs;
+      playLabel.textContent = playTimer ? L.pause : L.play;
+
+      const curTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+      themeLabel.textContent = curTheme === 'dark' ? L.themeLight : L.themeDark;
+
+      renderWarnings();
+      if (currentSize) {
+        populateClasses(currentSize, currentClass);
+        renderAll(true);
+      }
+      if (activeDemoKey && document.getElementById('demo-modal').classList.contains('open')) {
+        if (typeof window.__openDemo === 'function') window.__openDemo(activeDemoKey);
+      }
+    }
+
+    langToggle.addEventListener('click', () => {
+      applyLanguage(currentLang === 'en' ? 'ar' : 'en');
+    });
 
     // Populate sizes (already sorted numerically)
     function init() {
@@ -1705,8 +2508,8 @@
         pill.disabled = !isAvailable;
         pill.setAttribute('aria-pressed', String(isAvailable && cls === currentClass));
         pill.title = isAvailable
-          ? `Select ${size} ${cls}#`
-          : `Class ${cls}# is not available for ${size}`;
+          ? t().pillAvailable(size, cls)
+          : t().pillUnavailable(size, cls);
 
         if (isAvailable) {
           pill.addEventListener('click', () => {
@@ -1727,24 +2530,25 @@
       });
     }
 
-    function renderAll() {
-      stopPlay();
+    function renderAll(preserveStep) {
+      if (!preserveStep) stopPlay();
       const spec = flangeData[currentSize]?.[currentClass];
       if (!spec) return;
 
+      const L = t();
       const isNA = spec.torque === 'N/A';
 
       specsContainer.innerHTML = `
         <div class="result-banner">
-          <div class="result-title">${currentSize} ${currentClass}# RF Flange</div>
-          <span class="badge">${spec.studs} Studs</span>
+          <div class="result-title">${L.rfFlange(currentSize, currentClass)}</div>
+          <span class="badge">${L.studsBadge(spec.studs)}</span>
         </div>
 
         <div class="specs-grid">
           <div class="spec-tile">
             <div class="spec-label">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-              Size of Wrench
+              ${L.wrench}
             </div>
             <div class="spec-value">${spec.wrench}</div>
           </div>
@@ -1752,7 +2556,7 @@
           <div class="spec-tile">
             <div class="spec-label">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
-              Number of Studs
+              ${L.numStuds}
             </div>
             <div class="spec-value">${spec.studs}</div>
           </div>
@@ -1760,7 +2564,7 @@
           <div class="spec-tile">
             <div class="spec-label">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><line x1="4" y1="20" x2="20" y2="4"/></svg>
-              Diameter of Studs
+              ${L.diamStuds}
             </div>
             <div class="spec-value">${spec.diameter}</div>
           </div>
@@ -1768,7 +2572,7 @@
           <div class="spec-tile">
             <div class="spec-label">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 6H3"/><path d="M10 12H3"/><path d="M10 18H3"/><path d="M21 12v6"/><path d="M18 15h6"/></svg>
-              Length of Studs
+              ${L.lenStuds}
             </div>
             <div class="spec-value">${spec.length}</div>
           </div>
@@ -1776,7 +2580,7 @@
           <div class="spec-tile wide">
             <div class="spec-label">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="M4.9 4.9l2.9 2.9"/><path d="M2 12h4"/><circle cx="12" cy="12" r="4"/></svg>
-              Recommended Torque
+              ${L.torque}
             </div>
             <div class="spec-value ${isNA ? 'na' : 'torque'}">${spec.torque}</div>
           </div>
@@ -1789,7 +2593,9 @@
         currentStep = 0;
         buildTorqueDiagram(currentBolts);
       } else {
-        currentStep = 0;
+        if (!preserveStep) currentStep = 0;
+        boltCountBadge.textContent = L.boltBadge(currentBolts);
+        patternMeta.textContent = L.patternMeta(currentBolts);
         updatePatternState();
       }
     }
@@ -1805,8 +2611,8 @@
 
     function buildTorqueDiagram(count) {
       const seq = torquePatterns[count];
-      boltCountBadge.textContent = `${count} Bolt`;
-      patternMeta.textContent = `Tightening sequence for ${count}-stud flange`;
+      boltCountBadge.textContent = t().boltBadge(count);
+      patternMeta.textContent = t().patternMeta(count);
       document.getElementById('seq-raw-label').textContent = seq.join(',');
 
       const size = 400;
@@ -1952,11 +2758,11 @@
       if (centerStep && centerSub) {
         if (currentStep === 0) {
           centerStep.textContent = currentBolts;
-          centerSub.textContent = 'BOLT PATTERN';
+          centerSub.textContent = t().centerSubOverview;
           centerStep.setAttribute('fill', 'var(--text)');
         } else {
           centerStep.textContent = `#${currentStep}`;
-          centerSub.textContent = `OF ${currentBolts} BOLTS`;
+          centerSub.textContent = t().centerSubActive(currentBolts);
           centerStep.setAttribute('fill', 'var(--amber)');
         }
       }
@@ -1968,14 +2774,14 @@
         chip.classList.toggle('active', s === currentStep);
       });
 
-      stepIndicator.textContent = `Step ${currentStep} / ${currentBolts}`;
+      stepIndicator.textContent = t().step(currentStep, currentBolts);
       btnPrev.disabled = currentStep <= 0;
       btnNext.disabled = currentStep >= currentBolts;
     }
 
     function startPlay() {
       if (currentStep >= currentBolts) currentStep = 0;
-      playLabel.textContent = 'Pause';
+      playLabel.textContent = t().pause;
       playIcon.innerHTML = '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>';
       currentStep++;
       updatePatternState();
@@ -1994,11 +2800,306 @@
         clearInterval(playTimer);
         playTimer = null;
       }
-      playLabel.textContent = 'Play';
+      playLabel.textContent = t().play;
       playIcon.innerHTML = '<polygon points="6 4 20 12 6 20 6 4"/>';
     }
 
-    document.addEventListener('DOMContentLoaded', init);
+    function setupAndroidBanner() {
+      const ua = navigator.userAgent || '';
+      const isAndroid = /Android/i.test(ua);
+      const isWebView = /; wv\)/i.test(ua);
+      const banner = document.getElementById('android-banner');
+      const dismissBtn = document.getElementById('android-dismiss');
+      if (!banner || !isAndroid || isWebView) return;
+      try {
+        if (sessionStorage.getItem('flange-android-dismissed') === '1') return;
+      } catch (_) {}
+      banner.classList.add('visible');
+      dismissBtn?.addEventListener('click', () => {
+        banner.classList.remove('visible');
+        try { sessionStorage.setItem('flange-android-dismissed', '1'); } catch (_) {}
+      });
+    }
+
+    const DEMO_EXAMPLES = {
+      leaks: {
+        tab: 'Flange Leaks',
+        title: 'Flange Leaks — Side-View Comparison',
+        sub: 'How sequential tightening leaves a leak path under pressure',
+        wrongCaption: 'Tightening the left side first tilts the flange and leaves a gap on the right where fluid or gas escapes.',
+        rightCaption: 'Cross-pattern tightening compresses the gasket evenly all the way around for a tight, uniform seal.',
+        summary: '<strong>Takeaway:</strong> Even a tiny uneven gap allows pressure or temperature cycles to start a leak that often cannot be fixed simply by tightening more later.',
+        wrongSvg: `
+          <svg viewBox="0 0 260 155" aria-label="Flange leaking due to uneven tightening">
+            <!-- Bottom flange -->
+            <rect x="28" y="96" width="204" height="22" rx="4" fill="#334155" stroke="#64748b" stroke-width="1.5"/>
+            <!-- Pipe bore -->
+            <rect x="92" y="118" width="76" height="24" fill="#1e293b" stroke="#475569" stroke-width="1.2"/>
+            <!-- Gasket pinched left, loose right -->
+            <polygon points="48,91 212,95 212,97 48,96" fill="#f59e0b" opacity="0.9"/>
+            <!-- Upper flange tilted up on right -->
+            <g transform="rotate(5.5 55 82)">
+              <rect x="28" y="64" width="204" height="22" rx="4" fill="#475569" stroke="#94a3b8" stroke-width="1.5"/>
+              <rect x="92" y="40" width="76" height="24" fill="#1e293b" stroke="#475569" stroke-width="1.2"/>
+            </g>
+            <!-- Left bolt tight -->
+            <rect x="44" y="54" width="12" height="72" rx="2" fill="#ef4444"/>
+            <rect x="39" y="52" width="22" height="7" rx="2" fill="#dc2626"/>
+            <text x="50" y="34" text-anchor="middle" fill="#ef4444" font-size="10" font-weight="700">100%</text>
+            <!-- Right bolt loose -->
+            <rect x="204" y="68" width="12" height="58" rx="2" fill="#64748b"/>
+            <rect x="199" y="66" width="22" height="7" rx="2" fill="#475569"/>
+            <text x="210" y="52" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="700">0%</text>
+            <!-- Animated leak escaping right gap -->
+            <g class="anim-leak-r">
+              <path d="M168 92 L222 92" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="4 3"/>
+              <circle cx="230" cy="89" r="3" fill="#ef4444"/>
+              <circle cx="238" cy="96" r="2.2" fill="#f87171"/>
+            </g>
+            <text x="196" y="138" text-anchor="middle" fill="#ef4444" font-size="10" font-weight="800">GAP &amp; LEAK</text>
+          </svg>
+        `,
+        rightSvg: `
+          <svg viewBox="0 0 260 155" aria-label="Properly sealed flange using cross pattern">
+            <!-- Bottom flange -->
+            <rect x="28" y="94" width="204" height="22" rx="4" fill="#334155" stroke="#64748b" stroke-width="1.5"/>
+            <rect x="92" y="116" width="76" height="24" fill="#1e293b" stroke="#475569" stroke-width="1.2"/>
+            <!-- Evenly compressed gasket -->
+            <rect x="46" y="88" width="168" height="6" rx="1.5" fill="#10b981"/>
+            <!-- Flat parallel upper flange -->
+            <rect x="28" y="66" width="204" height="22" rx="4" fill="#475569" stroke="#94a3b8" stroke-width="1.5"/>
+            <rect x="92" y="42" width="76" height="24" fill="#1e293b" stroke="#475569" stroke-width="1.2"/>
+            <!-- Left bolt balanced -->
+            <rect x="44" y="58" width="12" height="66" rx="2" fill="#10b981"/>
+            <rect x="39" y="56" width="22" height="7" rx="2" fill="#059669"/>
+            <text x="50" y="38" text-anchor="middle" fill="#10b981" font-size="10" font-weight="700">100%</text>
+            <!-- Right bolt balanced -->
+            <rect x="204" y="58" width="12" height="66" rx="2" fill="#10b981"/>
+            <rect x="199" y="56" width="22" height="7" rx="2" fill="#059669"/>
+            <text x="210" y="38" text-anchor="middle" fill="#10b981" font-size="10" font-weight="700">100%</text>
+            <text x="130" y="148" text-anchor="middle" fill="#10b981" font-size="10" font-weight="800">EVEN SEAL — NO LEAKS</text>
+          </svg>
+        `
+      },
+      warping: {
+        tab: 'Warping',
+        title: 'Flange Warping & Cocking',
+        sub: 'How lopsided clamping force bends flange faces out of parallel',
+        wrongCaption: 'Heavy force on one edge bends (cocks) the flange face out of square, creating uneven seating that stays distorted.',
+        rightCaption: 'Balanced opposing loads keep both flange faces flat, square, and strictly parallel during tightening.',
+        summary: '<strong>Takeaway:</strong> Once a flange is cocked out of parallel, gaskets cannot recover uniform crush across the full sealing face.',
+        wrongSvg: `
+          <svg viewBox="0 0 260 155" aria-label="Warped flange faces">
+            <!-- Parallel reference dashed line -->
+            <line x1="22" y1="84" x2="238" y2="84" stroke="#64748b" stroke-width="1" stroke-dasharray="4 4"/>
+            <!-- Bent upper flange -->
+            <path d="M28 70 Q130 50 232 82 L232 100 Q130 68 28 88 Z" fill="#475569" stroke="#ef4444" stroke-width="1.8"/>
+            <!-- Lower flange -->
+            <path d="M28 96 Q130 112 232 102 L232 120 Q130 130 28 114 Z" fill="#334155" stroke="#94a3b8" stroke-width="1.5"/>
+            <!-- Stress arrows -->
+            <g class="anim-pulse" stroke="#ef4444" stroke-width="2.4" fill="none">
+              <line x1="48" y1="30" x2="48" y2="62"/>
+              <polyline points="42,55 48,63 54,55"/>
+              <line x1="212" y1="48" x2="212" y2="74"/>
+              <polyline points="206,67 212,75 218,67"/>
+            </g>
+            <text x="130" y="34" text-anchor="middle" fill="#ef4444" font-size="10" font-weight="800">FACES OUT OF PARALLEL</text>
+            <text x="130" y="143" text-anchor="middle" fill="#f59e0b" font-size="10" font-weight="700">UNEVEN SEATING ANGLE</text>
+          </svg>
+        `,
+        rightSvg: `
+          <svg viewBox="0 0 260 155" aria-label="Flat parallel flange faces">
+            <!-- Parallel reference dashed lines -->
+            <line x1="22" y1="84" x2="238" y2="84" stroke="#10b981" stroke-width="1" stroke-dasharray="4 4" opacity="0.6"/>
+            <!-- Flat upper flange -->
+            <rect x="28" y="62" width="204" height="20" rx="4" fill="#475569" stroke="#10b981" stroke-width="1.6"/>
+            <!-- Gasket -->
+            <rect x="44" y="82" width="172" height="6" fill="#10b981"/>
+            <!-- Flat lower flange -->
+            <rect x="28" y="88" width="204" height="20" rx="4" fill="#334155" stroke="#10b981" stroke-width="1.6"/>
+            <!-- Equal load arrows -->
+            <g stroke="#10b981" stroke-width="2.4" fill="none">
+              <line x1="48" y1="28" x2="48" y2="56"/>
+              <polyline points="42,49 48,57 54,49"/>
+              <line x1="212" y1="28" x2="212" y2="56"/>
+              <polyline points="206,49 212,57 218,49"/>
+            </g>
+            <text x="130" y="136" text-anchor="middle" fill="#10b981" font-size="10" font-weight="800">FLAT &amp; PARALLEL (0° TILT)</text>
+          </svg>
+        `
+      },
+      crushing: {
+        tab: 'Gasket Damage',
+        title: 'Gasket Crushing or Blowout',
+        sub: 'Zoomed cross-section showing gasket deformation',
+        wrongCaption: 'Excess pressure on one side pinches and extrudes the gasket outward, risking tearing or blowout under pressure.',
+        rightCaption: 'Uniform vertical load keeps the gasket centered, evenly thick, and within its design compression limit.',
+        summary: '<strong>Takeaway:</strong> Crushed or extruded gaskets must be replaced — they permanently lose elasticity and cannot reseal reliably.',
+        wrongSvg: `
+          <svg viewBox="0 0 260 155" aria-label="Crushed gasket extruding sideways">
+            <rect x="28" y="38" width="204" height="28" rx="4" fill="#475569" stroke="#94a3b8" stroke-width="1.4"/>
+            <rect x="28" y="92" width="204" height="28" rx="4" fill="#334155" stroke="#94a3b8" stroke-width="1.4"/>
+            <!-- Extruded/pinched gasket -->
+            <path d="M55 66 L195 66 Q220 79 195 92 L55 92 Q28 79 55 66 Z" fill="#f59e0b" stroke="#ef4444" stroke-width="1.8"/>
+            <!-- Extrusion blowout arrows -->
+            <g class="anim-leak-r">
+              <line x1="196" y1="79" x2="226" y2="79" stroke="#ef4444" stroke-width="2.6"/>
+              <polyline points="219,74 227,79 219,84" fill="none" stroke="#ef4444" stroke-width="2.2"/>
+            </g>
+            <g class="anim-leak-l">
+              <line x1="64" y1="79" x2="34" y2="79" stroke="#ef4444" stroke-width="2.6"/>
+              <polyline points="41,74 33,79 41,84" fill="none" stroke="#ef4444" stroke-width="2.2"/>
+            </g>
+            <!-- Heavy overload arrow -->
+            <line x1="130" y1="12" x2="130" y2="34" stroke="#ef4444" stroke-width="3"/>
+            <polyline points="124,28 130,36 136,28" fill="none" stroke="#ef4444" stroke-width="2.4"/>
+            <text x="130" y="142" text-anchor="middle" fill="#ef4444" font-size="10" font-weight="800">PINCHED &amp; EXTRUDED</text>
+          </svg>
+        `,
+        rightSvg: `
+          <svg viewBox="0 0 260 155" aria-label="Uniformly compressed gasket">
+            <rect x="28" y="42" width="204" height="28" rx="4" fill="#475569" stroke="#94a3b8" stroke-width="1.4"/>
+            <rect x="28" y="88" width="204" height="28" rx="4" fill="#334155" stroke="#94a3b8" stroke-width="1.4"/>
+            <!-- Intact uniform gasket -->
+            <rect x="52" y="70" width="156" height="18" rx="2" fill="#10b981" stroke="#34d399" stroke-width="1.6"/>
+            <!-- Balanced arrows -->
+            <g stroke="#10b981" stroke-width="2.2" fill="none">
+              <line x1="72" y1="18" x2="72" y2="38"/><polyline points="67,32 72,39 77,32"/>
+              <line x1="130" y1="18" x2="130" y2="38"/><polyline points="125,32 130,39 135,32"/>
+              <line x1="188" y1="18" x2="188" y2="38"/><polyline points="183,32 188,39 193,32"/>
+            </g>
+            <text x="130" y="140" text-anchor="middle" fill="#10b981" font-size="10" font-weight="800">CENTERED &amp; INTACT</text>
+          </svg>
+        `
+      },
+      crosstalk: {
+        tab: 'Cross-Talk',
+        title: 'Uneven Bolt Tension (Cross-Talk)',
+        sub: 'Actual clamping load remaining on each bolt after 1 pass vs 3 cross passes',
+        wrongCaption: 'Tightening 1→2→3→4 directly to 100% causes later bolts to compress the gasket and relax earlier bolts.',
+        rightCaption: 'Progressive cross-pattern passes (30% → 60% → 100%) plus a final check pass equalize tension across every stud.',
+        summary: '<strong>Takeaway:</strong> Always make a final rotational check pass at 100% target torque — you will often feel early bolts turn slightly again as load equalizes.',
+        wrongSvg: `
+          <svg viewBox="0 0 260 155" aria-label="Uneven bolt tension chart">
+            <text x="130" y="20" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="700">Single-Pass Sequential (1→2→3→4)</text>
+            <!-- Target 100% dashed line -->
+            <line x1="24" y1="38" x2="236" y2="38" stroke="#64748b" stroke-width="1" stroke-dasharray="4 3"/>
+            <text x="236" y="33" text-anchor="end" fill="#64748b" font-size="8.5" font-weight="700">TARGET 100%</text>
+            <!-- Bar 1: 52% -->
+            <rect x="38" y="81" width="32" height="47" rx="4" fill="#ef4444"/>
+            <text x="54" y="75" text-anchor="middle" fill="#ef4444" font-size="10" font-weight="800">52%</text>
+            <text x="54" y="143" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="700">Bolt 1</text>
+            <!-- Bar 2: 68% -->
+            <rect x="88" y="67" width="32" height="61" rx="4" fill="#f97316"/>
+            <text x="104" y="61" text-anchor="middle" fill="#f97316" font-size="10" font-weight="800">68%</text>
+            <text x="104" y="143" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="700">Bolt 2</text>
+            <!-- Bar 3: 86% -->
+            <rect x="138" y="51" width="32" height="77" rx="4" fill="#f59e0b"/>
+            <text x="154" y="45" text-anchor="middle" fill="#f59e0b" font-size="10" font-weight="800">86%</text>
+            <text x="154" y="143" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="700">Bolt 3</text>
+            <!-- Bar 4: 100% -->
+            <rect x="188" y="38" width="32" height="90" rx="4" fill="#10b981"/>
+            <text x="204" y="33" text-anchor="middle" fill="#10b981" font-size="10" font-weight="800">100%</text>
+            <text x="204" y="143" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="700">Bolt 4</text>
+          </svg>
+        `,
+        rightSvg: `
+          <svg viewBox="0 0 260 155" aria-label="Equalized bolt tension chart">
+            <text x="130" y="20" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="700">Cross-Pattern (30% → 60% → 100%)</text>
+            <!-- Target 100% dashed line -->
+            <line x1="24" y1="38" x2="236" y2="38" stroke="#10b981" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
+            <text x="236" y="33" text-anchor="end" fill="#10b981" font-size="8.5" font-weight="700">TARGET 100%</text>
+            <!-- All 4 bars equalized -->
+            <rect x="38" y="38" width="32" height="90" rx="4" fill="#10b981"/>
+            <text x="54" y="33" text-anchor="middle" fill="#10b981" font-size="10" font-weight="800">100%</text>
+            <text x="54" y="143" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="700">Bolt 1</text>
+
+            <rect x="88" y="38" width="32" height="90" rx="4" fill="#10b981"/>
+            <text x="104" y="33" text-anchor="middle" fill="#10b981" font-size="10" font-weight="800">100%</text>
+            <text x="104" y="143" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="700">Bolt 2</text>
+
+            <rect x="138" y="38" width="32" height="90" rx="4" fill="#10b981"/>
+            <text x="154" y="33" text-anchor="middle" fill="#10b981" font-size="10" font-weight="800">100%</text>
+            <text x="154" y="143" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="700">Bolt 3</text>
+
+            <rect x="188" y="38" width="32" height="90" rx="4" fill="#10b981"/>
+            <text x="204" y="33" text-anchor="middle" fill="#10b981" font-size="10" font-weight="800">100%</text>
+            <text x="204" y="143" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="700">Bolt 4</text>
+          </svg>
+        `
+      }
+    };
+
+    function setupDemoModal() {
+      const modal = document.getElementById('demo-modal');
+      const closeBtn = document.getElementById('demo-close');
+      const tabsEl = document.getElementById('demo-tabs');
+      const titleEl = document.getElementById('demo-modal-title');
+      const subEl = document.getElementById('demo-modal-sub');
+      const gridEl = document.getElementById('demo-compare-grid');
+      const summaryEl = document.getElementById('demo-summary-box');
+
+      function renderDemo(key) {
+        const d = DEMO_EXAMPLES[key];
+        const td = t().demos[key];
+        if (!d || !td) return;
+        activeDemoKey = key;
+        titleEl.textContent = td.title;
+        subEl.textContent = td.sub;
+        summaryEl.innerHTML = td.summary;
+
+        tabsEl.innerHTML = '';
+        Object.keys(DEMO_EXAMPLES).forEach(k => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'demo-tab' + (k === key ? ' active' : '');
+          btn.textContent = t().demos[k].tab;
+          btn.addEventListener('click', () => renderDemo(k));
+          tabsEl.appendChild(btn);
+        });
+
+        gridEl.innerHTML = `
+          <div class="demo-panel wrong">
+            <div class="demo-panel-label"><span>${t().wrongLabel}</span></div>
+            ${d.wrongSvg}
+            <p class="demo-caption">${td.wrongCaption}</p>
+          </div>
+          <div class="demo-panel right">
+            <div class="demo-panel-label"><span>${t().rightLabel}</span></div>
+            ${d.rightSvg}
+            <p class="demo-caption">${td.rightCaption}</p>
+          </div>
+        `;
+      }
+
+      function openDemo(key) {
+        renderDemo(key);
+        modal.classList.add('open');
+      }
+
+      function closeDemo() {
+        modal.classList.remove('open');
+      }
+
+      window.__openDemo = openDemo;
+
+      closeBtn.addEventListener('click', closeDemo);
+      modal.addEventListener('click', e => {
+        if (e.target === modal) closeDemo();
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && modal.classList.contains('open')) closeDemo();
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      init();
+      setupAndroidBanner();
+      setupDemoModal();
+      let savedLang = 'en';
+      try { savedLang = localStorage.getItem('flange-lang') || 'en'; } catch (_) {}
+      applyLanguage(savedLang);
+    });
   </script>
 </body>
 </html>
